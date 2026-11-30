@@ -30,9 +30,10 @@ function Cell({ value }: { value: string | boolean }) {
 export function PricingSection({ onNavigate }: PricingSectionProps) {
   const freeList = [
     `${FREE_LIMITS.downloads} downloads ${FREE_LIMITS.period}`,
-    `${FREE_LIMITS.bulk} bulk downloads ${FREE_LIMITS.period}, ${FREE_LIMITS.bulkSelection} videos at a time`,
-    `Up to ${FREE_LIMITS.maxQuality} quality`,
-    'Trim and crop free while credits last',
+    `${FREE_LIMITS.bulk} bulk download ${FREE_LIMITS.period}, up to ${FREE_LIMITS.bulkSelection} videos`,
+    'Full quality, up to 4K when the video has it',
+    'Earn up to 5 extra credits a day',
+    'Trim and crop included',
     'Send to phone after saving to Vault or PC',
   ];
 
@@ -41,11 +42,11 @@ export function PricingSection({ onNavigate }: PricingSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-balance text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            Start free. Go Pro when you want no limits.
+            Start free. Earn more when you need it.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-            Free is enough to try everything, including a taste of bulk download. Pro removes the daily
-            limits and unlocks 4K and the phone QR in the detect window.
+            Free gives you full quality and a daily allowance, including bulk download. Pro, with no daily
+            limits and the phone QR in the detect window, is coming soon.
           </p>
         </div>
 
@@ -109,15 +110,25 @@ export function PricingSection({ onNavigate }: PricingSectionProps) {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={buyHref(plan.id, plan.name)}
-                  {...(SITE_CONFIG.checkout[plan.id] ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className={`mt-6 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                    hot ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-slate-950 text-white hover:bg-slate-800'
-                  }`}
-                >
-                  Get {plan.name} for {plan.price}
-                </a>
+                {SITE_CONFIG.proAvailable ? (
+                  <a
+                    href={buyHref(plan.id, plan.name)}
+                    {...(SITE_CONFIG.checkout[plan.id] ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={`mt-6 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                      hot ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-slate-950 text-white hover:bg-slate-800'
+                    }`}
+                  >
+                    Get {plan.name} for {plan.price}
+                  </a>
+                ) : (
+                  <span
+                    className={`mt-6 inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold ${
+                      hot ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'
+                    }`}
+                  >
+                    Coming soon
+                  </span>
+                )}
               </div>
             );
           })}
@@ -147,7 +158,7 @@ export function PricingSection({ onNavigate }: PricingSectionProps) {
             </table>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            Free credits reset daily. Trim and crop use your credits on Free. Snagly never bypasses DRM and does
+            Free downloads reset daily at 00:00 UTC. 1 earned credit = 1 video. Snagly never bypasses DRM and does
             not work on the sites excluded in its manifest, on any plan.
           </p>
         </div>

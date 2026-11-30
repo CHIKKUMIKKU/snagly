@@ -8,6 +8,7 @@ import { HowItWorksAndCompliance } from './components/HowItWorksAndCompliance';
 import { LegalPages } from './components/LegalPages';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
+import { SponsoredAd } from './components/SponsoredAd';
 import { AppRoute } from './data/snaglyData';
 
 function normalizePath(pathname: string): AppRoute {
@@ -110,9 +111,11 @@ export default function App() {
         <main className="flex-1">
           <HeroSection onNavigate={navigate} />
           <ArchitectureWorkflowSection />
+          <SponsoredAd src="/ads/native.html" height={280} />
           <ComparisonAndUseCasesSection />
           <PricingSection onNavigate={navigate} />
           <HowItWorksAndCompliance onNavigate={navigate} />
+          <SponsoredAd src="/ads/banner.html" width={300} height={250} />
         </main>
       )}
 

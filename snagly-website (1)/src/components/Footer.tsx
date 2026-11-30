@@ -22,7 +22,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {SITE_CONFIG.fullTitle}. Find, trim and save web videos, keep them private, and send them to your phone.
             </p>
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
-              Free to start. Pro is $4.99 a month, $29.99 a year or $64.99 one time.
+              Free to start. Pro plans are coming soon.
             </p>
           </div>
 

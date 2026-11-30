@@ -14,7 +14,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           {/* Left Column: Proposition */}
           <div className="lg:col-span-6">
             <p className="text-xs font-semibold tracking-wider text-blue-700">
-              Chrome Side Panel &amp; Popup · Version {SITE_CONFIG.version} · Zero External Servers
+              Chrome Side Panel &amp; Popup · Version {SITE_CONFIG.version} · Videos Stay on Your Device
             </p>
             <h1
               className="font-display mt-3 font-extrabold tracking-tight text-slate-950 text-balance"
@@ -46,8 +46,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-slate-500">
-              Free plan with daily credits, no account needed. Pro from $4.99 a month, $29.99 a year
-              or $64.99 once. Works on supported Chromium browsers and does not bypass DRM.
+              Free every day in full quality, no account needed. Pro is coming soon. Works on supported
+              Chromium browsers and does not bypass DRM.
             </p>
           </div>
 

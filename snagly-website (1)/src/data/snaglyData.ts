@@ -18,6 +18,8 @@ export const SITE_CONFIG = {
   supportEmail: 'ramakantandon@gmail.com',
   chromeStoreUrl: 'https://chromewebstore.google.com/detail/eabjfnlogjgafmbnjiohbodeknohpccj',
   lastUpdated: 'November 2026',
+  // Set to true only when the extension can actually unlock Pro after a purchase.
+  proAvailable: false,
   // Paste your hosted checkout links here (Razorpay / Stripe / Lemon Squeezy / Gumroad payment links).
   // While a link is empty, the buy button opens a pre-filled email to support instead.
   // Ad network Smartlink. Shown only as a clearly labelled "Sponsored" link that opens when the visitor clicks it.
@@ -31,25 +33,12 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-export const EARN_CONFIG = {
-  // While true, the /earn page runs a harmless demo: NO credits are added anywhere.
-  testMode: true,
-  creditsPerAd: 2,
-  dailyLimit: 3,
-  testWatchSeconds: 15,
-  // Paste the snippet from a REWARDED-ad network here (for example AppLixir).
-  // Do NOT paste Adsterra banners, native ads, popunders or smartlinks here: Adsterra forbids
-  // rewarding users for ad views or clicks (incentivized traffic) and can close the account.
-  adSnippet: '',
-} as const;
-
 export type PlanId = 'monthly' | 'yearly' | 'lifetime';
 
 export const FREE_LIMITS = {
   downloads: 3,
-  bulk: 2,
+  bulk: 1,
   bulkSelection: 2,
-  maxQuality: '1080p',
   period: 'per day',
 } as const;
 
@@ -70,7 +59,6 @@ export const PRICING_PLANS: PricingPlan[] = [
 
 export const PRO_INCLUDES = [
   'Unlimited downloads, bulk queues and trims',
-  'Quality up to 4K, or Best available',
   'Bulk selection with no cap (1–5 at a time)',
   'Phone QR straight from the detect window',
   'Every other Snagly feature, same as Free',
@@ -79,9 +67,10 @@ export const PRO_INCLUDES = [
 export interface FeatureRow { feature: string; free: string | boolean; pro: string | boolean }
 export const PLAN_COMPARISON: FeatureRow[] = [
   { feature: 'Single downloads', free: '3 per day', pro: 'Unlimited' },
-  { feature: 'Bulk downloads', free: '2 per day', pro: 'Unlimited' },
+  { feature: 'Bulk downloads', free: '1 per day', pro: 'Unlimited' },
   { feature: 'Videos selected in one bulk run', free: 'Up to 2', pro: 'No cap' },
-  { feature: 'Maximum quality', free: '1080p', pro: '4K / Best available' },
+  { feature: 'Maximum quality', free: 'Best available', pro: 'Best available' },
+  { feature: 'Earn more credits (1 credit = 1 video)', free: true, pro: 'Not needed' },
   { feature: 'Clip trim and 9:16 / 16:9 crop', free: 'Free while credits last', pro: 'Unlimited' },
   { feature: 'Send to phone after saving (Vault or PC)', free: true, pro: true },
   { feature: 'Phone QR from the detect window', free: false, pro: true },
@@ -120,7 +109,7 @@ export interface WorkflowStage {
 export const WORKFLOW_STAGES: WorkflowStage[] = [
   { step: '01', id: 'detect', shortTitle: 'Find', title: 'Find the video', lead: 'Open a page and play the video. Snagly finds it for you.', userAction: 'Play a video, then click the Snagly icon. You can also paste a video link.', outcome: 'You see every video on the page with its quality and size.', specs: ['Auto detect', 'Paste a link'] },
   { step: '02', id: 'trim', shortTitle: 'Trim & Crop', title: 'Trim and crop first', lead: 'Keep just the part you want instead of the whole video.', userAction: 'Pick a start and end time. Choose landscape or vertical, or save audio only.', outcome: 'A smaller, ready-to-share clip.', specs: ['Start and end', 'Vertical crop', 'Audio only'] },
-  { step: '03', id: 'process', shortTitle: 'Download', title: 'Download in one tap', lead: 'Choose your quality and download. You get one file that plays anywhere.', userAction: 'Pick a quality, add subtitles if you like, and press Download.', outcome: 'A normal MP4 that works on every device.', specs: ['MP4', 'Subtitles', 'Up to 4K on Pro'] },
+  { step: '03', id: 'process', shortTitle: 'Download', title: 'Download in one tap', lead: 'Choose your quality and download. You get one file that plays anywhere.', userAction: 'Pick a quality, add subtitles if you like, and press Download.', outcome: 'A normal MP4 that works on every device.', specs: ['MP4', 'Subtitles', 'Full quality'] },
   { step: '04', id: 'queue', shortTitle: 'Bulk', title: 'Download many at once', lead: 'Pick several videos from a page and let Snagly do them one after another.', userAction: 'Press Alt+Shift+B, tick the videos you want, and start.', outcome: 'Keep browsing while your videos download.', specs: ['Alt+Shift+B', 'Pause and resume', 'Schedule'] },
   { step: '05', id: 'vault', shortTitle: 'Save or Vault', title: 'Keep it private', lead: 'Save to a folder you choose, or lock videos in a private Vault.', userAction: 'Choose a folder once. Or turn on the Vault and set a PIN.', outcome: 'Your videos stay organised and private.', specs: ['PIN lock', 'Decoy PIN', 'Auto-delete'] },
   { step: '06', id: 'phone', shortTitle: 'Send to Phone', title: 'Send it to your phone', lead: 'Scan a QR code and the video lands on your phone. No cables, no apps.', userAction: 'Click Send to Phone and scan the code with your phone camera.', outcome: 'The video is on your phone in seconds.', specs: ['QR code', 'No cables', 'No app needed'] },
@@ -134,7 +123,7 @@ export const DATA_FLOW_NODES = [
 ];
 
 export const CORE_CAPABILITIES = [
-  { num: '01', title: 'Download videos in the quality you want', summary: 'Snagly finds videos on the page and lets you pick the quality. Free goes up to 1080p. Pro goes up to 4K.', specs: ['Up to 4K on Pro', 'Audio only', 'Many languages'], span: 'lg:col-span-2' },
+  { num: '01', title: 'Download videos in the quality you want', summary: 'Snagly finds videos on the page and lets you pick the quality. You get the best quality the video offers, up to 4K.', specs: ['Full quality', 'Audio only', 'Many languages'], span: 'lg:col-span-2' },
   { num: '02', title: 'Trim and crop', summary: 'Keep only the part you want. Switch between landscape and vertical for Reels and Shorts.', specs: ['Trim', 'Vertical crop'], span: 'lg:col-span-1' },
   { num: '03', title: 'Private Vault', summary: 'Lock your videos with a PIN. A decoy PIN shows an empty Vault. Set videos to delete themselves, or hide Snagly with one key.', specs: ['PIN', 'Decoy PIN', 'Panic Hide'], span: 'lg:col-span-1' },
   { num: '04', title: 'Subtitles', summary: 'Find subtitles on the page, translate them, and keep them separate or add them into the video.', specs: ['Translate', 'Add to video'], span: 'lg:col-span-1' },
@@ -213,22 +202,23 @@ export const HOW_IT_WORKS_STEPS = [
     step: '02',
     title: 'Start on the Free plan',
     description:
-      'Free gives you 3 downloads and 2 bulk downloads a day at up to 1080p, with trim and crop included while your credits last. No account needed.',
+      'Free gives you 3 downloads and 1 bulk download a day in full quality. Need more? Earn up to 5 extra credits a day from the extension. No account needed.',
   },
   {
     step: '03',
-    title: 'Upgrade to Pro when you need more',
+    title: 'Pro is coming soon',
     description:
-      'Pick Monthly ($4.99), Yearly ($29.99) or Lifetime ($64.99) for unlimited downloads, 4K quality and phone QR straight from the detect window.',
+      'Monthly ($4.99), Yearly ($29.99) and Lifetime ($64.99) plans with unlimited downloads and phone QR from the detect window are not on sale yet.',
   },
 ];
 
 export const FAQ_ITEMS = [
   { q: 'Do I need to install anything else?', a: 'No. Just add Snagly to Chrome. To send a video to your phone, scan the QR code with your phone camera.' },
   { q: 'Is my data safe?', a: 'Yes. Your videos stay on your device. Snagly does not upload your videos anywhere.' },
-  { q: 'What do I get on the Free plan?', a: 'Each day you get 3 downloads and 2 bulk downloads (up to 2 videos at a time) at up to 1080p. Trim and crop are free while your credits last. You can send a video to your phone after it has been saved.' },
+  { q: 'What do I get on the Free plan?', a: 'Each day you get 3 downloads and 1 bulk download (up to 2 videos at a time) in full quality. A trimmed clip counts as one download. If you cancel before a video is saved, it is not counted. You can send a video to your phone after it has been saved.' },
+  { q: 'What happens when my free downloads run out?', a: 'Press Earn more credits in the extension to earn up to 5 credits a day. 1 credit lets you save 1 video. Free downloads also reset every day at 00:00 UTC.' },
   { q: 'Why can I not use the phone QR in the detect window on Free?', a: 'On Free, save the video first and then send it to your phone from your saved list. Pro lets you send straight from the detect window.' },
-  { q: 'How much is Pro?', a: 'Monthly is $4.99, Yearly is $29.99 (about $2.50 a month) and Lifetime is $64.99 one time. Yearly is the best value for most people.' },
+  { q: 'How much is Pro?', a: 'Pro is not on sale yet. Planned prices are $4.99 a month, $29.99 a year or $64.99 one time.' },
   { q: 'Can I cancel or get a refund?', a: 'Yes. Cancel Monthly or Yearly any time and keep Pro until the period ends. See the Refund Policy page or email support.' },
   { q: 'Which websites are not supported?', a: 'Protected videos and sites like YouTube, Netflix, Prime Video, Disney+, Max, Hulu, Hotstar, X and Reddit.' },
 ];

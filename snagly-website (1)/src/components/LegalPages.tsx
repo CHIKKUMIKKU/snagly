@@ -107,16 +107,22 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
               <section className="space-y-2 border-t border-slate-100 pt-5">
                 <h2 className="font-display text-lg font-bold text-slate-950">1. Current Availability</h2>
                 <p>
-                  Snagly has a Free plan and a paid Pro plan. Free includes 3 downloads and 2 bulk
-                  downloads per day (up to 2 videos selected per bulk run) at up to 1080p, with trim and
-                  crop available while your daily credits last. Send to Phone on Free works after a
-                  download has been saved.
+                  Snagly has a Free plan. It includes 3 downloads and 1 bulk download per day (up to 2
+                  videos per bulk run) in the best quality the video offers. A trimmed clip counts as one
+                  download. A download cancelled or failed before the video is saved is returned to you; a
+                  free bulk run is returned only if none of its videos were saved. Up to 20 cancelled or
+                  failed jobs are returned per day. Daily allowances reset at 00:00 UTC.
                 </p>
                 <p>
-                  Pro is offered as Monthly ($4.99 per month), Yearly ($29.99 per year) and Lifetime
-                  ($64.99, one time). Pro removes the daily limits and adds quality above 1080p and the
-                  phone QR in the detect window. Prices are in US dollars and may change for new
-                  purchases; the price shown at checkout applies to your purchase.
+                  When the free allowance is used up you may earn extra credits on our website, where
+                  available and within a daily limit. 1 credit saves 1 video. A short ad may be required
+                  in the future. Credits have no cash value, cannot be transferred and
+                  are linked to your browser, so clearing both site data and extension data can remove
+                  them. We may limit or remove credits obtained through abuse or automation.
+                </p>
+                <p>
+                  Paid Pro plans (planned at $4.99 per month, $29.99 per year or $64.99 one time) are not
+                  on sale yet. The price shown at checkout will apply to your purchase.
                 </p>
               </section>
 
@@ -237,8 +243,8 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
               <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-slate-800">
                 <p className="font-semibold text-slate-950">Plans and billing</p>
                 <p className="mt-1">
-                  Snagly is free to use with daily limits. Pro is sold as Monthly ($4.99), Yearly
-                  ($29.99) or Lifetime ($64.99, one time). Monthly and Yearly renew until cancelled.
+                  Snagly is free to use with daily limits. Pro is not on sale yet. It is planned as Monthly ($4.99), Yearly
+                  ($29.99) or Lifetime ($64.99, one time), with Monthly and Yearly renewing until cancelled.
                 </p>
               </div>
 
@@ -337,25 +343,33 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
 
               <section className="space-y-2 border-t border-slate-100 pt-5">
                 <h2 className="font-display text-lg font-bold text-slate-950">
-                  3. Pro Plans and Payments
+                  3. Download Credits
                 </h2>
                 <p>
-                  Pro purchases are handled by our third-party payment provider, which collects your
-                  payment details and email. Snagly does not store card numbers. We use your purchase
-                  email only to activate Pro and to answer support requests. Videos and URLs you
-                  process stay on your device.
+                  To count daily downloads and earned credits, the extension talks to our server. We store a
+                  random device ID, your daily download counts, your credit balance and short-lived job
+                  records (an ID, the number of videos and the time). The device ID is kept in a cookie on
+                  snagly.video and a copy in the extension, for up to 400 days after last use, so limits and
+                  credits survive a reinstall. To limit abuse we keep a one-way coded form of your IP address
+                  for up to two days. We also count how many
+                  devices open the Earn page each day. This data is held with our hosting and database providers. We do not
+                  send video addresses, page addresses, file names or browsing history.
                 </p>
               </section>
 
               <section className="space-y-2 border-t border-slate-100 pt-5">
                 <h2 className="font-display text-lg font-bold text-slate-950">
-                  4. Advertising
+                  4. Advertising and Payments
                 </h2>
                 <p>
-                  This website may show advertisements from third-party ad networks. Those
-                  networks may use cookies under their own privacy policies. The Snagly
-                  extension itself does not show ads and does not send your videos or browsing
-                  history to advertisers.
+                  This website may show advertisements from third-party ad networks, including Adsterra and,
+                  on the Earn page, a rewarded video partner. Those networks may use cookies and receive
+                  technical data such as your IP address under their own privacy policies. The extension
+                  shows no ads inside it and does not send your videos or browsing history to advertisers.
+                </p>
+                <p>
+                  Pro is not on sale yet. When it is, a third-party payment provider will collect payment
+                  details; Snagly will not store card numbers.
                 </p>
               </section>
 

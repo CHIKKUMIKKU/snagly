@@ -69,7 +69,7 @@ export function HowItWorksAndCompliance({ onNavigate }: HowItWorksAndComplianceP
                 </p>
                 <p>
                   Only save media that you own or have permission to download. The Free plan
-                  lets you check compatibility on your chosen websites before you buy Pro.
+                  lets you check compatibility on your chosen websites.
                   Please review our{' '}
                   <button
                     type="button"
