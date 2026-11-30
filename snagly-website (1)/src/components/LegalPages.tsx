@@ -352,9 +352,8 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                   4. Advertising
                 </h2>
                 <p>
-                  This website may show a link marked &ldquo;Sponsored&rdquo;. It opens a
-                  third-party advertiser&rsquo;s page in a new tab only when you click it, and
-                  that advertiser may use cookies under its own privacy policy. The Snagly
+                  This website may show advertisements from third-party ad networks. Those
+                  networks may use cookies under their own privacy policies. The Snagly
                   extension itself does not show ads and does not send your videos or browsing
                   history to advertisers.
                 </p>

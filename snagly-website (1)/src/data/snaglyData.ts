@@ -6,7 +6,8 @@ export type AppRoute =
   | '/terms'
   | '/refund-policy'
   | '/privacy'
-  | '/contact';
+  | '/contact'
+  | '/earn';
 
 export const SITE_CONFIG = {
   brandName: 'Snagly',
@@ -21,13 +22,25 @@ export const SITE_CONFIG = {
   // While a link is empty, the buy button opens a pre-filled email to support instead.
   // Ad network Smartlink. Shown only as a clearly labelled "Sponsored" link that opens when the visitor clicks it.
   ads: {
-    smartlink: 'https://asiafilm.org/4/b0158910f29dbd5e1ebb54d29428ae31',
+    smartlink: '', // removed: smartlinks can open unrelated installer/offer pages
   },
   checkout: {
     monthly: '',
     yearly: '',
     lifetime: '',
   },
+} as const;
+
+export const EARN_CONFIG = {
+  // While true, the /earn page runs a harmless demo: NO credits are added anywhere.
+  testMode: true,
+  creditsPerAd: 2,
+  dailyLimit: 3,
+  testWatchSeconds: 15,
+  // Paste the snippet from a REWARDED-ad network here (for example AppLixir).
+  // Do NOT paste Adsterra banners, native ads, popunders or smartlinks here: Adsterra forbids
+  // rewarding users for ad views or clicks (incentivized traffic) and can close the account.
+  adSnippet: '',
 } as const;
 
 export type PlanId = 'monthly' | 'yearly' | 'lifetime';

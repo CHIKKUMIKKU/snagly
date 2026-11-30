@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArchitectureWorkflowSection } from './components/ArchitectureWorkflowSection';
 import { ComparisonAndUseCasesSection } from './components/ComparisonAndUseCasesSection';
+import { EarnPage } from './components/EarnPage';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksAndCompliance } from './components/HowItWorksAndCompliance';
@@ -18,7 +19,8 @@ function normalizePath(pathname: string): AppRoute {
     clean === '/terms' ||
     clean === '/refund-policy' ||
     clean === '/privacy' ||
-    clean === '/contact'
+    clean === '/contact' ||
+    clean === '/earn'
   ) {
     return clean;
   }
@@ -85,6 +87,7 @@ export default function App() {
       '/refund-policy': 'Refund & Cancellation Policy — Snagly (snagly.video)',
       '/privacy': 'Privacy Policy — Snagly (snagly.video)',
       '/contact': 'Support & Contact — Snagly (snagly.video)',
+      '/earn': 'Earn credits — Snagly',
     };
     document.title = titles[route];
   }, [route]);
@@ -99,7 +102,9 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-slate-900">
       <Navbar currentRoute={route} onNavigate={navigate} />
 
-      {isLegalRoute ? (
+      {route === '/earn' ? (
+        <EarnPage />
+      ) : isLegalRoute ? (
         <LegalPages route={route} onNavigate={navigate} />
       ) : (
         <main className="flex-1">
