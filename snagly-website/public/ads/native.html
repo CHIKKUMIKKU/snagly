@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;background:transparent}</style>
+</head>
+<body>
+<div id="ad-root">
+<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/18b86297b766e69acfaceb9d66a03784"></script>
+<div id="container-18b86297b766e69acfaceb9d66a03784"></div>
+</div>
+<script>
+  // Tells the parent page how tall the ad is.
+  new ResizeObserver(function () {
+    parent.postMessage({ snaglyAdHeight: document.getElementById('ad-root').offsetHeight }, location.origin);
+  }).observe(document.getElementById('ad-root'));
+</script>
+</body>
+</html>
