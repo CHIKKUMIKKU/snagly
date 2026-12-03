@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArchitectureWorkflowSection } from './components/ArchitectureWorkflowSection';
+import { BlogArticlePage } from './components/BlogArticlePage';
+import { BlogHomeSection } from './components/BlogHomeSection';
+import { BlogIndexPage } from './components/BlogIndexPage';
 import { ComparisonAndUseCasesSection } from './components/ComparisonAndUseCasesSection';
 import { EarnPage } from './components/EarnPage';
 import { Footer } from './components/Footer';
@@ -9,10 +12,18 @@ import { LegalPages } from './components/LegalPages';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
 import { SponsoredAd } from './components/SponsoredAd';
+import { getArticleBySlug } from './data/blogArticles';
 import { AppRoute } from './data/snaglyData';
+import { applyRouteSeo } from './utils/seo';
 
 function normalizePath(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/blog') {
+    return '/blog';
+  }
+  if (clean.startsWith('/blog/')) {
+    return clean as `/blog/${string}`;
+  }
   if (
     clean === '/architecture' ||
     clean === '/features' ||
@@ -40,7 +51,6 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const targetUrl = sectionId ? `${nextRoute}#${sectionId}` : nextRoute;
       window.history.pushState({}, '', targetUrl);
-
       if (!sectionId) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -65,6 +75,7 @@ export default function App() {
           : route === '/architecture'
             ? 'architecture'
             : null);
+
     if (!targetId) return;
 
     const timer = window.setTimeout(() => {
@@ -78,26 +89,21 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [route, pendingSection]);
 
+  const activeArticle = route.startsWith('/blog/')
+    ? getArticleBySlug(route.slice('/blog/'.length))
+    : undefined;
+
   useEffect(() => {
-    const titles: Record<AppRoute, string> = {
-      '/': 'Snagly Video Downloader — Local Chrome Video Tools',
-      '/architecture': 'How Snagly Works — Snagly Video Downloader',
-      '/features': 'Features — Snagly Video Downloader for Chrome',
-      '/pricing': 'Pricing — Free, Monthly, Yearly & Lifetime | Snagly Video Downloader',
-      '/terms': 'Terms of Service — Snagly (snagly.video)',
-      '/refund-policy': 'Refund & Cancellation Policy — Snagly (snagly.video)',
-      '/privacy': 'Privacy Policy — Snagly (snagly.video)',
-      '/contact': 'Support & Contact — Snagly (snagly.video)',
-      '/earn': 'Earn credits — Snagly',
-    };
-    document.title = titles[route];
-  }, [route]);
+    applyRouteSeo(route, activeArticle);
+  }, [route, activeArticle]);
 
   const isLegalRoute =
     route === '/terms' ||
     route === '/refund-policy' ||
     route === '/privacy' ||
     route === '/contact';
+
+  const isBlogRoute = route === '/blog' || route.startsWith('/blog/');
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-slate-900">
@@ -107,6 +113,12 @@ export default function App() {
         <EarnPage />
       ) : isLegalRoute ? (
         <LegalPages route={route} onNavigate={navigate} />
+      ) : isBlogRoute ? (
+        activeArticle ? (
+          <BlogArticlePage article={activeArticle} onNavigate={navigate} />
+        ) : (
+          <BlogIndexPage onNavigate={navigate} />
+        )
       ) : (
         <main className="flex-1">
           <HeroSection onNavigate={navigate} />
@@ -114,13 +126,13 @@ export default function App() {
           <SponsoredAd src="/ads/native.html" height={280} />
           <ComparisonAndUseCasesSection />
           <PricingSection onNavigate={navigate} />
+          <BlogHomeSection onNavigate={navigate} />
           <HowItWorksAndCompliance onNavigate={navigate} />
           <SponsoredAd src="/ads/banner.html" width={300} height={250} />
         </main>
       )}
 
       <Footer onNavigate={navigate} />
-
     </div>
   );
 }

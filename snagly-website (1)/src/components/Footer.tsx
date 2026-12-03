@@ -6,12 +6,21 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const handleAnchor = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute,
+    sectionId?: string
+  ) => {
+    e.preventDefault();
+    onNavigate(route, sectionId);
+  };
+
   return (
     <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand & Merchant Disclosure */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-2.5 text-white">
               <SnaglyLogo className="h-8 w-8" />
               <span className="font-display text-xl font-bold tracking-tight">
@@ -33,49 +42,94 @@ export function Footer({ onNavigate }: FooterProps) {
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/architecture', 'architecture')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/architecture#architecture"
+                  onClick={(e) => handleAnchor(e, '/architecture', 'architecture')}
+                  className="hover:text-white"
                 >
                   How it works
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'workflow')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/#workflow"
+                  onClick={(e) => handleAnchor(e, '/', 'workflow')}
+                  className="hover:text-white"
                 >
                   Step by step
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'compare')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/#compare"
+                  onClick={(e) => handleAnchor(e, '/', 'compare')}
+                  className="hover:text-white"
                 >
                   Comparison
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/pricing', 'pricing')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/pricing#pricing"
+                  onClick={(e) => handleAnchor(e, '/pricing', 'pricing')}
+                  className="hover:text-white"
                 >
                   Pricing
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'faq')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/blog"
+                  onClick={(e) => handleAnchor(e, '/blog')}
+                  className="hover:text-white"
                 >
-                  FAQ
-                </button>
+                  Blog &amp; Guides
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Popular SEO Guides */}
+          <div className="md:col-span-2">
+            <h4 className="font-display text-xs font-bold tracking-wider text-white uppercase">
+              Popular Guides
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-xs">
+              <li>
+                <a
+                  href="/blog/how-to-download-videos-using-google-chrome"
+                  onClick={(e) => handleAnchor(e, '/blog/how-to-download-videos-using-google-chrome')}
+                  className="hover:text-white"
+                >
+                  Chrome Downloader
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog/what-is-an-mp4-video-file"
+                  onClick={(e) => handleAnchor(e, '/blog/what-is-an-mp4-video-file')}
+                  className="hover:text-white"
+                >
+                  What Is MP4
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog/what-is-an-m3u8-file-hls-streaming"
+                  onClick={(e) => handleAnchor(e, '/blog/what-is-an-m3u8-file-hls-streaming')}
+                  className="hover:text-white"
+                >
+                  What Is M3U8
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog/video-quality-comparison-360p-480p-720p-1080p"
+                  onClick={(e) => handleAnchor(e, '/blog/video-quality-comparison-360p-480p-720p-1080p')}
+                  className="hover:text-white"
+                >
+                  360p vs 1080p
+                </a>
               </li>
             </ul>
           </div>
@@ -87,37 +141,37 @@ export function Footer({ onNavigate }: FooterProps) {
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/terms')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/terms"
+                  onClick={(e) => handleAnchor(e, '/terms')}
+                  className="hover:text-white"
                 >
                   Terms of Service
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/refund-policy')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/refund-policy"
+                  onClick={(e) => handleAnchor(e, '/refund-policy')}
+                  className="hover:text-white"
                 >
                   Refund Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/privacy')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/privacy"
+                  onClick={(e) => handleAnchor(e, '/privacy')}
+                  className="hover:text-white"
                 >
                   Privacy Policy
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Support & Contact */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h4 className="font-display text-xs font-bold tracking-wider text-white uppercase">
               Support
             </h4>
@@ -125,19 +179,19 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.supportEmail}`}
-                  className="font-mono text-slate-200 underline decoration-slate-600 underline-offset-4 hover:text-white"
+                  className="font-mono break-all text-slate-200 underline decoration-slate-600 underline-offset-4 hover:text-white"
                 >
                   {SITE_CONFIG.supportEmail}
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/contact"
+                  onClick={(e) => handleAnchor(e, '/contact')}
+                  className="hover:text-white"
                 >
-                  Contact &amp; Product Support
-                </button>
+                  Contact &amp; Support
+                </a>
               </li>
               <li className="text-slate-400">Website: {SITE_CONFIG.websiteUrl}</li>
             </ul>

@@ -3,6 +3,8 @@ export type AppRoute =
   | '/architecture'
   | '/features'
   | '/pricing'
+  | '/blog'
+  | `/blog/${string}`
   | '/terms'
   | '/refund-policy'
   | '/privacy'
