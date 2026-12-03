@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|vendor/|receive$|receive\\.html$|blog$|blog/|terms$|refund-policy$|privacy$|contact$|pricing$|features$|architecture$|sitemap\\.xml$|robots\\.txt$|snagly-logo\\.png$|favicon\\.ico$).*)",
+      "destination": "/"
+    }
+  ]
+}
