@@ -118,6 +118,11 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                   phone QR in the detect window. Prices are in US dollars and may change for new
                   purchases; the price shown at checkout applies to your purchase.
                 </p>
+                <p>
+                  All payments, tax collection, and billing for Pro plans are handled by our
+                  designated Merchant of Record and authorized reseller. By purchasing a Pro plan, you
+                  agree to the checkout terms and buyer policies presented at the time of purchase.
+                </p>
               </section>
 
               <section className="space-y-3 border-t border-slate-100 pt-5">
@@ -148,8 +153,11 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                     end of the period you have already paid for.
                   </li>
                   <li>
-                    Lifetime is a one-time payment and does not renew. Refund requests are reviewed
-                    case by case; email support with your purchase email.
+                    Lifetime is a one-time payment and does not renew. Our order process is conducted
+                    by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
+                    our orders. Refund requests may be submitted within 14 days of the transaction
+                    date and are reviewed and processed in accordance with Paddle&apos;s Refund Policy
+                    and Buyer Terms.
                   </li>
                   <li>
                     If you have a billing-related question about a past transaction, contact{' '}
@@ -240,6 +248,13 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                   Snagly is free to use with daily limits. Pro is sold as Monthly ($4.99), Yearly
                   ($29.99) or Lifetime ($64.99, one time). Monthly and Yearly renew until cancelled.
                 </p>
+                <p className="mt-2">
+                  Our order process is conducted by our online reseller and Merchant of Record, who
+                  handles all customer billing inquiries and returns. Refund requests may be submitted
+                  within 14 days of the transaction date and are processed in accordance with our
+                  Merchant of Record&apos;s buyer refund terms and applicable consumer protection
+                  laws.
+                </p>
               </div>
 
               <section className="space-y-2 border-t border-slate-100 pt-5">
@@ -274,8 +289,10 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                     website. Snagly does not bypass DRM.
                   </li>
                   <li>
-                    <strong>Pro plans:</strong> Refund requests for Monthly, Yearly and Lifetime are
-                    reviewed case by case. Email support with your purchase email and the reason.
+                    <strong>Pro plans:</strong> Our order process is conducted by our online reseller
+                    Paddle.com. Paddle.com is the Merchant of Record for all our orders. Refund
+                    requests may be submitted within 14 days of the transaction date and are reviewed
+                    and processed in accordance with Paddle&apos;s Refund Policy and Buyer Terms.
                   </li>
                   <li>
                     <strong>Statutory Consumer Rights:</strong> Where mandatory consumer protection
@@ -340,10 +357,11 @@ export function LegalPages({ route, onNavigate }: LegalPagesProps) {
                   3. Pro Plans and Payments
                 </h2>
                 <p>
-                  Pro purchases are handled by our third-party payment provider, which collects your
-                  payment details and email. Snagly does not store card numbers. We use your purchase
-                  email only to activate Pro and to answer support requests. Videos and URLs you
-                  process stay on your device.
+                  Pro purchases are processed by our Merchant of Record and payment processor, which
+                  collects your payment details, billing address, and email to complete the
+                  transaction and remit applicable taxes. Snagly does not collect or store card
+                  numbers. We receive only your purchase email and subscription status to activate Pro
+                  and answer support requests. Videos and URLs you process stay on your device.
                 </p>
               </section>
 
