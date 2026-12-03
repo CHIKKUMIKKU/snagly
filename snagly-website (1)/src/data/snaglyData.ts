@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   version: '2.1',
   domain: 'snagly.video',
   websiteUrl: 'https://snagly.video',
-  supportEmail: 'ramakantandon@gmail.com',
+  supportEmail: 'support@snagly.video',
   chromeStoreUrl: 'https://chromewebstore.google.com/detail/eabjfnlogjgafmbnjiohbodeknohpccj',
   lastUpdated: 'November 2026',
   // Paste your hosted checkout links here (Razorpay / Stripe / Lemon Squeezy / Gumroad payment links).
