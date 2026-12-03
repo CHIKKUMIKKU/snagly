@@ -1,6 +1,0 @@
-{
-  "name": "Snagly Video Downloader — Guides & Blog",
-  "description": "Local-first Chrome video downloader guides, format explainers, and interactive media tools for snagly.video.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
