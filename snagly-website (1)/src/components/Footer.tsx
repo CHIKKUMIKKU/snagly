@@ -6,6 +6,15 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const handleAnchor = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute,
+    sectionId?: string
+  ) => {
+    e.preventDefault();
+    onNavigate(route, sectionId);
+  };
+
   return (
     <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
@@ -33,49 +42,58 @@ export function Footer({ onNavigate }: FooterProps) {
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/architecture', 'architecture')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/architecture#architecture"
+                  onClick={(e) => handleAnchor(e, '/architecture', 'architecture')}
+                  className="hover:text-white"
                 >
                   How it works
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'workflow')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/#workflow"
+                  onClick={(e) => handleAnchor(e, '/', 'workflow')}
+                  className="hover:text-white"
                 >
-                  How It Works
-                </button>
+                  Step by step
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'compare')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/#compare"
+                  onClick={(e) => handleAnchor(e, '/', 'compare')}
+                  className="hover:text-white"
                 >
                   Comparison
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/pricing', 'pricing')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/pricing#pricing"
+                  onClick={(e) => handleAnchor(e, '/pricing', 'pricing')}
+                  className="hover:text-white"
                 >
                   Availability
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/', 'faq')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/blog"
+                  onClick={(e) => handleAnchor(e, '/blog')}
+                  className="hover:text-white"
+                >
+                  Blog &amp; Guides
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#faq"
+                  onClick={(e) => handleAnchor(e, '/', 'faq')}
+                  className="hover:text-white"
                 >
                   FAQ
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -87,31 +105,31 @@ export function Footer({ onNavigate }: FooterProps) {
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/terms')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/terms"
+                  onClick={(e) => handleAnchor(e, '/terms')}
+                  className="hover:text-white"
                 >
                   Terms of Service
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/refund-policy')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/refund-policy"
+                  onClick={(e) => handleAnchor(e, '/refund-policy')}
+                  className="hover:text-white"
                 >
                   Refund Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/privacy')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/privacy"
+                  onClick={(e) => handleAnchor(e, '/privacy')}
+                  className="hover:text-white"
                 >
                   Privacy Policy
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -131,13 +149,13 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact')}
-                  className="cursor-pointer hover:text-white"
+                <a
+                  href="/contact"
+                  onClick={(e) => handleAnchor(e, '/contact')}
+                  className="hover:text-white"
                 >
                   Contact &amp; Product Support
-                </button>
+                </a>
               </li>
               <li className="text-slate-400">Website: {SITE_CONFIG.websiteUrl}</li>
             </ul>

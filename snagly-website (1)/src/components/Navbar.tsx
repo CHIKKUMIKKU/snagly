@@ -11,21 +11,25 @@ interface NavbarProps {
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLink = (route: AppRoute, sectionId?: string) => {
+  const handleLink = (
+    e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    route: AppRoute,
+    sectionId?: string
+  ) => {
+    e.preventDefault();
     setMobileOpen(false);
     onNavigate(route, sectionId);
   };
 
+  const isBlogRoute = currentRoute === '/blog' || currentRoute.startsWith('/blog/');
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Clean Brand Wordmark (single line, no pills/subtitles) */}
+        {/* Zone 1: Clean Brand Wordmark */}
         <a
           href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLink('/');
-          }}
+          onClick={(e) => handleLink(e, '/')}
           className="flex shrink-0 items-center gap-2.5 text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
           <SnaglyLogo className="h-8 w-8 shrink-0" />
@@ -36,60 +40,64 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
         {/* Zone 2: 5 Clean Single-Line Nav Links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          <button
-            type="button"
-            onClick={() => handleLink('/architecture', 'architecture')}
-            className={`cursor-pointer text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+          <a
+            href="/architecture#architecture"
+            onClick={(e) => handleLink(e, '/architecture', 'architecture')}
+            className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentRoute === '/architecture'
                 ? 'text-slate-950 underline decoration-blue-600 decoration-2 underline-offset-4'
                 : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             How it works
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('/', 'workflow')}
-            className="cursor-pointer text-sm font-medium whitespace-nowrap shrink-0 text-slate-600 transition-colors hover:text-slate-950"
-          >
-            How It Works
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('/', 'compare')}
-            className="cursor-pointer text-sm font-medium whitespace-nowrap shrink-0 text-slate-600 transition-colors hover:text-slate-950"
+          </a>
+          <a
+            href="/#compare"
+            onClick={(e) => handleLink(e, '/', 'compare')}
+            className="text-sm font-medium whitespace-nowrap shrink-0 text-slate-600 transition-colors hover:text-slate-950"
           >
             Compare
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('/pricing', 'pricing')}
-            className={`cursor-pointer text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+          </a>
+          <a
+            href="/pricing#pricing"
+            onClick={(e) => handleLink(e, '/pricing', 'pricing')}
+            className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentRoute === '/pricing'
                 ? 'text-slate-950 underline decoration-blue-600 decoration-2 underline-offset-4'
                 : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             Availability
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('/contact')}
-            className={`cursor-pointer text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+          </a>
+          <a
+            href="/blog"
+            onClick={(e) => handleLink(e, '/blog')}
+            className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+              isBlogRoute
+                ? 'text-slate-950 underline decoration-blue-600 decoration-2 underline-offset-4'
+                : 'text-slate-600 hover:text-slate-950'
+            }`}
+          >
+            Blog
+          </a>
+          <a
+            href="/contact"
+            onClick={(e) => handleLink(e, '/contact')}
+            className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
               currentRoute === '/contact'
                 ? 'text-slate-950 underline decoration-blue-600 decoration-2 underline-offset-4'
                 : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             Support
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: Single Primary Action */}
         <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
-            onClick={() => handleLink('/pricing', 'pricing')}
+            onClick={(e) => handleLink(e, '/pricing', 'pricing')}
             className="hidden cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:inline-flex"
           >
             See pricing
@@ -111,51 +119,51 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => handleLink('/architecture', 'architecture')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
+            <a
+              href="/architecture#architecture"
+              onClick={(e) => handleLink(e, '/architecture', 'architecture')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
             >
               How it works
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLink('/', 'workflow')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
-            >
-              How It Works
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLink('/', 'compare')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
+            </a>
+            <a
+              href="/#compare"
+              onClick={(e) => handleLink(e, '/', 'compare')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
             >
               Compare
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLink('/pricing', 'pricing')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
+            </a>
+            <a
+              href="/pricing#pricing"
+              onClick={(e) => handleLink(e, '/pricing', 'pricing')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
             >
               Availability
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLink('/terms')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
+            </a>
+            <a
+              href="/blog"
+              onClick={(e) => handleLink(e, '/blog')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
+            >
+              Blog &amp; Guides
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => handleLink(e, '/terms')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
             >
               Terms &amp; Policies
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLink('/contact')}
-              className="cursor-pointer py-1.5 text-left text-sm font-medium text-slate-700"
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => handleLink(e, '/contact')}
+              className="py-1.5 text-left text-sm font-medium text-slate-700"
             >
               Support
-            </button>
+            </a>
             <button
               type="button"
-              onClick={() => handleLink('/pricing', 'pricing')}
+              onClick={(e) => handleLink(e, '/pricing', 'pricing')}
               className="mt-2 w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700"
             >
               See pricing

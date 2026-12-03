@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArchitectureWorkflowSection } from './components/ArchitectureWorkflowSection';
+import { BlogArticlePage } from './components/BlogArticlePage';
+import { BlogHomeSection } from './components/BlogHomeSection';
+import { BlogIndexPage } from './components/BlogIndexPage';
 import { ComparisonAndUseCasesSection } from './components/ComparisonAndUseCasesSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -7,10 +10,18 @@ import { HowItWorksAndCompliance } from './components/HowItWorksAndCompliance';
 import { LegalPages } from './components/LegalPages';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
+import { getArticleBySlug } from './data/blogArticles';
 import { AppRoute } from './data/snaglyData';
+import { applyRouteSeo } from './utils/seo';
 
 function normalizePath(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/blog') {
+    return '/blog';
+  }
+  if (clean.startsWith('/blog/')) {
+    return clean as `/blog/${string}`;
+  }
   if (
     clean === '/architecture' ||
     clean === '/features' ||
@@ -75,19 +86,13 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [route, pendingSection]);
 
+  const activeArticle = route.startsWith('/blog/')
+    ? getArticleBySlug(route.slice('/blog/'.length))
+    : undefined;
+
   useEffect(() => {
-    const titles: Record<AppRoute, string> = {
-      '/': 'Snagly Video Downloader — Local Chrome Video Tools',
-      '/architecture': 'How Snagly Works — Snagly Video Downloader',
-      '/features': 'Features — Snagly Video Downloader for Chrome',
-      '/pricing': 'Pricing — Free, Monthly, Yearly & Lifetime | Snagly Video Downloader',
-      '/terms': 'Terms of Service — Snagly (snagly.video)',
-      '/refund-policy': 'Refund & Cancellation Policy — Snagly (snagly.video)',
-      '/privacy': 'Privacy Policy — Snagly (snagly.video)',
-      '/contact': 'Support & Contact — Snagly (snagly.video)',
-    };
-    document.title = titles[route];
-  }, [route]);
+    applyRouteSeo(route, activeArticle);
+  }, [route, activeArticle]);
 
   const isLegalRoute =
     route === '/terms' ||
@@ -95,24 +100,32 @@ export default function App() {
     route === '/privacy' ||
     route === '/contact';
 
+  const isBlogRoute = route === '/blog' || route.startsWith('/blog/');
+
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-slate-900">
       <Navbar currentRoute={route} onNavigate={navigate} />
 
       {isLegalRoute ? (
         <LegalPages route={route} onNavigate={navigate} />
+      ) : isBlogRoute ? (
+        activeArticle ? (
+          <BlogArticlePage article={activeArticle} onNavigate={navigate} />
+        ) : (
+          <BlogIndexPage onNavigate={navigate} />
+        )
       ) : (
         <main className="flex-1">
           <HeroSection onNavigate={navigate} />
           <ArchitectureWorkflowSection />
           <ComparisonAndUseCasesSection />
           <PricingSection onNavigate={navigate} />
+          <BlogHomeSection onNavigate={navigate} />
           <HowItWorksAndCompliance onNavigate={navigate} />
         </main>
       )}
 
       <Footer onNavigate={navigate} />
-
     </div>
   );
 }
