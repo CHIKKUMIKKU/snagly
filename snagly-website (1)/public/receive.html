@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="snagly-receiver" content="multi-v2">
-  <title>Snagly Phone Receiver</title>
+  <title>Snagly — Receive Video</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -43,7 +42,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     body {
@@ -65,6 +64,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 0 4px;
     }
     .brand-left {
@@ -88,16 +88,18 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--mute);
-      font-weight: 600;
+    .batch-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
@@ -116,10 +118,23 @@
       color: var(--mute);
       font-variant-numeric: tabular-nums;
     }
+    .preview-box {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+    .preview-box video {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      background: #000;
+    }
     .prog-wrap {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .prog-track {
       width: 100%;
@@ -133,7 +148,7 @@
       width: 0%;
       background: var(--accent);
       border-radius: 99px;
-      transition: width 0.14s ease-out;
+      transition: width 0.12s ease-out;
     }
     .prog-fill.done { background: var(--ok); }
     .prog-stats {
@@ -164,109 +179,89 @@
       border-color: rgba(239, 68, 68, 0.28);
       color: var(--bad);
     }
+    .queue-box {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .queue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
     .queue-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 360px;
+      max-height: 280px;
       overflow-y: auto;
-      padding-right: 2px;
     }
-    .q-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .q-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .q-item.done {
-      border-color: rgba(16, 185, 129, 0.32);
-      background: var(--ok-soft);
-    }
-    .q-top {
+    .q-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      min-height: 52px;
+    }
+    .q-row.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .q-row.done {
+      background: var(--ok-soft);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .q-info {
+      min-width: 0;
+      flex: 1;
     }
     .q-name {
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.3;
-      word-break: break-word;
-      flex: 1;
-      min-width: 0;
-    }
-    .q-badge {
-      flex: none;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: var(--line);
-      color: var(--mute);
-      font-variant-numeric: tabular-nums;
+      color: var(--ink);
       white-space: nowrap;
-    }
-    .q-item.active .q-badge {
-      background: var(--accent);
-      color: #fff;
-    }
-    .q-item.done .q-badge {
-      background: var(--ok);
-      color: #fff;
-    }
-    .q-bar-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 99px;
-      background: var(--line);
       overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .q-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 99px;
-      transition: width 0.12s ease-out;
-    }
-    .q-item.done .q-bar-fill {
-      background: var(--ok);
-    }
-    .q-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .q-sub {
+      margin-top: 2px;
       font-size: 11.5px;
       color: var(--mute);
       font-variant-numeric: tabular-nums;
     }
+    .q-row.active .q-sub { color: var(--accent); font-weight: 600; }
+    .q-row.done .q-sub { color: var(--ok); font-weight: 600; }
     .q-save-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 3px 9px;
-      font-size: 11px;
+      flex: none;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ok);
+      background: var(--ok);
+      color: #fff;
+      font: inherit;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .btn {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 16px;
+      min-height: 48px;
+      padding: 12px 16px;
       border-radius: 12px;
       border: 1px solid transparent;
       font: inherit;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -285,15 +280,9 @@
       background: transparent;
       color: var(--ink);
       border-color: var(--line);
-      min-height: 42px;
+      min-height: 44px;
       font-size: 13.5px;
       font-weight: 600;
-    }
-    .net-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--mute);
-      line-height: 1.4;
     }
     [hidden] { display: none !important; }
   </style>
@@ -307,16 +296,20 @@
         </div>
         <span class="brand-name">Snagly</span>
       </div>
-      <span class="brand-sub">Auto Phone Transfer</span>
     </header>
 
-    <!-- Direct URL Auto-Download -->
+    <!-- Direct Video Download -->
     <section class="card" id="directView" hidden>
       <div>
         <h1 class="title" id="directTitle">Video</h1>
-        <div class="sub-meta" id="directMeta" hidden></div>
       </div>
-      <div class="status-line" id="directStatus">Starting automatic download…</div>
+
+      <div class="preview-box" id="directPreviewWrap" hidden>
+        <video id="directVideo" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="status-line" id="directStatus" hidden></div>
+
       <div class="prog-wrap" id="directProgWrap" hidden>
         <div class="prog-track"><div class="prog-fill" id="directProgFill"></div></div>
         <div class="prog-stats">
@@ -324,44 +317,62 @@
           <span id="directProgPct">0%</span>
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="directDownloadBtn" hidden>Download Again</button>
-      <a class="btn btn-secondary" id="directOpenLink" target="_blank" rel="noopener noreferrer" hidden>Open Video</a>
+
+      <button type="button" class="btn btn-primary" id="directDownloadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        <span>Download Video</span>
+      </button>
+
+      <a class="btn btn-secondary" id="directOpenLink" target="_blank" rel="noopener noreferrer">Open Video</a>
     </section>
 
-    <!-- WebRTC Multi-File / Single-File Auto-Download -->
+    <!-- File Transfer (Single & Multi-Video Auto-Queue) -->
     <section class="card" id="p2pView" hidden>
       <div>
-        <h1 class="title" id="p2pTitle">Connecting to computer…</h1>
+        <div class="batch-kicker" id="p2pBatchBadge" hidden>Video 1 of 1</div>
+        <h1 class="title" id="p2pTitle">Connecting…</h1>
         <div class="sub-meta" id="p2pMeta" hidden></div>
       </div>
 
-      <div class="status-line" id="p2pStatus">Connecting to computer…</div>
+      <div class="status-line" id="p2pStatus">Connecting…</div>
 
-      <div class="prog-wrap" id="p2pOverallWrap" hidden>
-        <div class="prog-track"><div class="prog-fill" id="p2pOverallFill"></div></div>
+      <div class="prog-wrap" id="p2pProgWrap" hidden>
+        <div class="prog-track"><div class="prog-fill" id="p2pProgFill"></div></div>
         <div class="prog-stats">
-          <span id="p2pOverallBytes">0 MB</span>
-          <span id="p2pOverallPct">0%</span>
+          <span id="p2pProgBytes">0 MB</span>
+          <span id="p2pProgPct">0%</span>
         </div>
       </div>
 
-      <div class="queue-list" id="p2pQueueList" hidden></div>
+      <div class="queue-box" id="p2pQueueBox" hidden>
+        <div class="queue-head">
+          <span id="p2pBatchLabel">Queue</span>
+          <span id="p2pBatchPct">0%</span>
+        </div>
+        <div class="prog-track" style="height:6px"><div class="prog-fill" id="p2pBatchFill"></div></div>
+        <div class="queue-list" id="p2pQueueList"></div>
+      </div>
 
-      <button type="button" class="btn btn-success" id="p2pSaveAllBtn" hidden>Save All Downloaded Files Again</button>
+      <div class="preview-box" id="p2pPreviewWrap" hidden>
+        <video id="p2pVideo" controls playsinline preload="metadata"></video>
+      </div>
+
+      <button type="button" class="btn btn-success" id="p2pSaveBtn" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        <span>Save Video</span>
+      </button>
+
       <button type="button" class="btn btn-secondary" id="p2pReconnectBtn" hidden>Try Again</button>
     </section>
 
     <!-- Empty Landing -->
     <section class="card" id="emptyView" hidden>
-      <h1 class="title">Scan a Snagly QR code to transfer videos</h1>
-      <p class="sub-meta" style="margin:0">Keep both your phone and computer on the same Wi-Fi/network. Videos download automatically as soon as you scan.</p>
-      <a class="btn btn-primary" href="/">Open Snagly Workbench</a>
+      <h1 class="title">No video link found</h1>
+      <a class="btn btn-primary" href="/">Go to Snagly</a>
     </section>
-
-    <p class="net-note">Keep this page open on the same Wi-Fi/network — all videos download automatically.</p>
   </main>
 
-  <script src="./vendor/peerjs.min.js"></script>
+  <script src="/vendor/peerjs.min.js"></script>
   <script>
     (() => {
       const $ = id => document.getElementById(id);
@@ -381,589 +392,656 @@
         return cleaned || "video.mp4";
       }
 
-      function escHtml(s) {
-        return String(s || "").replace(/[&<>"']/g, c => ({
+      function escHtml(str) {
+        return String(str == null ? "" : str).replace(/[&<>"']/g, ch => ({
           "&": "&amp;",
           "<": "&lt;",
           ">": "&gt;",
           '"': "&quot;",
           "'": "&#39;"
-        }[c]));
+        }[ch]));
       }
 
-      // Auto-save queue spaced cleanly so mobile browsers do not drop back-to-back blob downloads
-      let saveQueue = Promise.resolve();
-      function triggerAutoSaveUrl(url, filename) {
-        saveQueue = saveQueue.then(() => new Promise(resolve => {
-          try {
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = sanitizeName(filename);
-            a.target = "_self";
-            a.rel = "noopener";
-            a.style.position = "fixed";
-            a.style.left = "-9999px";
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(() => { try { a.remove(); } catch {} }, 5000);
-          } catch {}
-          setTimeout(resolve, 1000);
-        }));
-        return saveQueue;
-      }
+      let saveQueueChain = Promise.resolve();
+      const createdBlobUrls = [];
 
-      function triggerDirectDownload(url, filename) {
+      function triggerSaveUrl(url, filename) {
         const a = document.createElement("a");
         a.href = url;
         a.download = sanitizeName(filename);
-        a.target = "_self";
-        a.rel = "noopener";
-        a.style.position = "fixed";
-        a.style.left = "-9999px";
+        a.style.display = "none";
         document.body.appendChild(a);
         a.click();
-        setTimeout(() => { try { a.remove(); } catch {} }, 5000);
+        a.remove();
       }
+
+      function enqueueAutoSave(url, filename) {
+        saveQueueChain = saveQueueChain.then(
+          () => new Promise(resolve => {
+            triggerSaveUrl(url, filename);
+            setTimeout(resolve, 420);
+          })
+        ).catch(() => {});
+      }
+
+      function triggerSaveBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        createdBlobUrls.push(url);
+        triggerSaveUrl(url, filename);
+        return url;
+      }
+
+      window.addEventListener("beforeunload", () => {
+        for (const u of createdBlobUrls) {
+          try { URL.revokeObjectURL(u); } catch {}
+        }
+      });
 
       function ensurePeerJs() {
         if (typeof Peer !== "undefined") return Promise.resolve();
         return new Promise((resolve, reject) => {
           const s = document.createElement("script");
           s.src = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
-          s.onload = () => typeof Peer !== "undefined" ? resolve() : reject(new Error("PeerJS unavailable"));
-          s.onerror = () => reject(new Error("PeerJS unavailable"));
+          s.onload = () => typeof Peer !== "undefined" ? resolve() : reject(new Error("Connection unavailable."));
+          s.onerror = () => reject(new Error("Connection unavailable."));
           document.head.appendChild(s);
         });
       }
 
-      // Direct URL auto-download
+      // Direct Video URL
       if (mode === "direct") {
         const rawUrl = params.get("url") || "";
         const fileName = sanitizeName(params.get("name") || "video.mp4");
+
         if (!/^https?:\/\//i.test(rawUrl)) {
           $("emptyView").hidden = false;
           return;
         }
+
         $("directView").hidden = false;
         $("directTitle").textContent = fileName;
         $("directOpenLink").href = rawUrl;
+
+        const isSegmented = /\.(m3u8|mpd)(\?|#|$)/i.test(rawUrl);
+        if (!isSegmented) {
+          const vid = $("directVideo");
+          vid.src = rawUrl;
+          vid.onloadedmetadata = () => { $("directPreviewWrap").hidden = false; };
+          vid.onerror = () => { $("directPreviewWrap").hidden = true; };
+        }
+
         const setDirectStatus = (kind, text) => {
           const el = $("directStatus");
           el.className = "status-line" + (kind ? " " + kind : "");
           el.textContent = text;
+          el.hidden = false;
         };
 
-        let cachedBlobUrl = "";
-        async function runDirectAuto() {
-          $("directDownloadBtn").hidden = true;
-          $("directOpenLink").hidden = true;
-          if (cachedBlobUrl) {
-            triggerAutoSaveUrl(cachedBlobUrl, fileName);
-            setDirectStatus("ok", "Downloaded to your phone.");
-            $("directDownloadBtn").hidden = false;
-            return;
-          }
+        $("directDownloadBtn").onclick = async () => {
+          const btn = $("directDownloadBtn");
+          btn.disabled = true;
+          $("directProgWrap").hidden = false;
+          $("directProgFill").style.width = "0%";
+          $("directProgFill").classList.remove("done");
+          $("directProgPct").textContent = "0%";
+          $("directProgLabel").textContent = "Downloading…";
+          setDirectStatus("", "Downloading video…");
+
           try {
-            setDirectStatus("", "Downloading automatically…");
-            const resp = await fetch(rawUrl);
-            if (!resp.ok) throw new Error("HTTP " + resp.status);
-            const total = Number(resp.headers.get("content-length") || 0);
-            if (total > 0) {
-              $("directMeta").textContent = fmtBytes(total);
-              $("directMeta").hidden = false;
-            }
-            if (!resp.body) {
-              const blob = await resp.blob();
-              cachedBlobUrl = URL.createObjectURL(blob);
-              await triggerAutoSaveUrl(cachedBlobUrl, fileName);
-              setDirectStatus("ok", "Download complete.");
-              $("directDownloadBtn").hidden = false;
-              return;
-            }
-            const rd = resp.body.getReader();
+            const resp = await fetch(rawUrl, { credentials: "omit", referrerPolicy: "no-referrer" });
+            if (!resp.ok) throw new Error("Blocked");
+            const total = Number(resp.headers.get("content-length")) || 0;
             const chunks = [];
-            let got = 0;
-            $("directProgWrap").hidden = false;
-            while (true) {
-              const { done, value } = await rd.read();
-              if (done) break;
-              chunks.push(value);
-              got += value.byteLength;
-              const pct = total > 0 ? Math.min(100, Math.round((got / total) * 100)) : 0;
-              $("directProgFill").style.width = total > 0 ? (pct + "%") : "65%";
-              $("directProgPct").textContent = total > 0 ? (pct + "%") : fmtBytes(got);
-              $("directProgLabel").textContent = total > 0 ? `${fmtBytes(got)} / ${fmtBytes(total)}` : fmtBytes(got);
+            let received = 0;
+
+            if (resp.body && resp.body.getReader) {
+              const reader = resp.body.getReader();
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                if (value) {
+                  chunks.push(value);
+                  received += value.byteLength;
+                  if (total > 0) {
+                    const pct = Math.min(100, Math.round((received / total) * 100));
+                    $("directProgFill").style.width = pct + "%";
+                    $("directProgPct").textContent = pct + "%";
+                    $("directProgLabel").textContent = `${fmtBytes(received)} / ${fmtBytes(total)}`;
+                  } else {
+                    $("directProgFill").style.width = "100%";
+                    $("directProgPct").textContent = fmtBytes(received);
+                    $("directProgLabel").textContent = "Downloading…";
+                  }
+                }
+              }
+            } else {
+              const buf = await resp.arrayBuffer();
+              chunks.push(new Uint8Array(buf));
             }
-            const blob = new Blob(chunks, { type: resp.headers.get("content-type") || "video/mp4" });
-            cachedBlobUrl = URL.createObjectURL(blob);
+
+            const mime = resp.headers.get("content-type") || "video/mp4";
+            const blob = new Blob(chunks, { type: mime });
             $("directProgFill").style.width = "100%";
             $("directProgFill").classList.add("done");
             $("directProgPct").textContent = "100%";
-            await triggerAutoSaveUrl(cachedBlobUrl, fileName);
-            setDirectStatus("ok", "Downloaded automatically to your phone.");
-            $("directDownloadBtn").hidden = false;
+            $("directProgLabel").textContent = fmtBytes(blob.size);
+            setDirectStatus("ok", "Saved to your phone.");
+            triggerSaveBlob(blob, fileName);
           } catch {
-            triggerDirectDownload(rawUrl, fileName);
-            setDirectStatus("ok", "Download triggered on your phone.");
-            $("directDownloadBtn").hidden = false;
-            $("directOpenLink").hidden = false;
+            const a = document.createElement("a");
+            a.href = rawUrl;
+            a.download = fileName;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setDirectStatus("", "Opened video link. Tap Open Video if it didn't start.");
+          } finally {
+            btn.disabled = false;
           }
-        }
-        $("directDownloadBtn").onclick = runDirectAuto;
-        runDirectAuto();
+        };
         return;
       }
 
-      // Mode 2: WebRTC Auto Multi-File P2P Receiver
+      // File Transfer (Single & Multi-Video Auto-Queue)
       if (mode === "p2p") {
         const room = (params.get("room") || "").trim();
-        if (!room) {
+        if (!/^[a-zA-Z0-9_-]{4,64}$/.test(room)) {
           $("emptyView").hidden = false;
           return;
         }
         $("p2pView").hidden = false;
-        const targetPeerId = "snagly-" + room;
 
+        const targetPeerId = "snagly-" + room;
         let peer = null;
         let activeConn = null;
-        let activeAttempt = 0;
+        let queueItems = [];
+        let queueReceived = false;
+        let totalBatchBytes = 0;
+        let expectedFileCount = 1;
+        let activeFileIndex = 0;
+        let activeFileFinished = false;
+        let allDone = false;
+        let finalizedIndices = new Set();
+        let fileMeta = { name: "video.mp4", size: 0, mime: "video/mp4", fileIndex: 0, fileCount: 1 };
+        let receivedChunks = [];
+        let receivedBytes = 0;
         let connectTimeout = null;
-        let stallTimeout = null;
-        let wakeLock = null;
-        let allCompleted = false;
-
-        // Multi-file queue state
-        let queueItems = []; // [{ index, name, size, mime, status, received, pct, speedBps, blobUrl }]
-        let renderedRows = []; // [{ root, nameEl, badgeEl, fillEl, statEl, saveBtn }]
-        let currentIndex = 0;
-        let currentChunks = [];
-        let currentReceived = 0;
-        let currentFileStartedAt = 0;
-        let currentFileClosed = false;
-        let chunkProcessQueue = Promise.resolve();
+        let reconnectTimer = null;
+        let reconnectCount = 0;
+        let blobQueue = Promise.resolve();
+        let pendingBlobs = 0;
+        let activeAttempt = 0;
         let lastUiPaint = 0;
+        let fileStartTs = 0;
+        let activeQueueSubEl = null;
 
-        async function requestWakeLock() {
-          try {
-            if ("wakeLock" in navigator && !wakeLock) {
-              wakeLock = await navigator.wakeLock.request("screen");
-            }
-          } catch {}
-        }
-        function releaseWakeLock() {
-          try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch {}
-        }
-
-        function setStatus(kind, msg) {
+        const setStatus = (kind, text) => {
           const el = $("p2pStatus");
           el.className = "status-line" + (kind ? " " + kind : "");
-          el.textContent = msg;
-        }
+          el.textContent = text;
+        };
 
-        function clearTimers() {
-          if (connectTimeout) { clearTimeout(connectTimeout); connectTimeout = null; }
-          if (stallTimeout) { clearTimeout(stallTimeout); stallTimeout = null; }
-        }
-
-        function revokeAllBlobs() {
-          for (const it of queueItems) {
-            if (it && it.blobUrl) {
-              try { URL.revokeObjectURL(it.blobUrl); } catch {}
-              it.blobUrl = "";
-            }
+        function clearWatchdog() {
+          if (connectTimeout) {
+            clearTimeout(connectTimeout);
+            connectTimeout = null;
           }
         }
 
-        function cleanupPeer() {
-          clearTimers();
+        function clearReconnectTimer() {
+          if (reconnectTimer) {
+            clearTimeout(reconnectTimer);
+            reconnectTimer = null;
+          }
+        }
+
+        function cleanup() {
+          clearWatchdog();
+          clearReconnectTimer();
           if (activeConn) { try { activeConn.close(); } catch {} activeConn = null; }
           if (peer) { try { peer.destroy(); } catch {} peer = null; }
         }
 
-        window.addEventListener("pagehide", () => {
-          releaseWakeLock();
-        });
-
-        function bumpStallWatchdog(attemptId) {
-          if (stallTimeout) clearTimeout(stallTimeout);
-          stallTimeout = setTimeout(() => {
-            if (attemptId === activeAttempt && !allCompleted) {
-              showError("Connection paused — make sure computer and phone stay on the same Wi-Fi/network, then tap Try Again.");
+        function sendControl(conn, payload) {
+          try {
+            const txt = JSON.stringify(payload);
+            const dc = conn && conn.dataChannel;
+            if (dc && dc.readyState === "open") {
+              dc.send(txt);
+            } else if (conn && conn.open) {
+              conn.send(txt);
             }
-          }, 30000);
+          } catch {}
         }
 
-        function showError(msg) {
-          if (allCompleted) return;
-          clearTimers();
-          releaseWakeLock();
+        function nextUnfinishedIndex() {
+          const count = Math.max(expectedFileCount, queueItems.length);
+          for (let i = 0; i < count; i++) {
+            if (!finalizedIndices.has(i)) return i;
+          }
+          return count;
+        }
+
+        function computeCompletedBytes() {
+          let sum = 0;
+          for (let i = 0; i < queueItems.length; i++) {
+            const it = queueItems[i];
+            if (!it) continue;
+            if (it.status === "done") sum += it.size || it.receivedBytes || 0;
+            else if (i === activeFileIndex) sum += receivedBytes;
+          }
+          return sum;
+        }
+
+        function formatSpeed(bytesPerSec) {
+          if (!bytesPerSec || bytesPerSec <= 0) return "";
+          if (bytesPerSec >= 1048576) return (bytesPerSec / 1048576).toFixed(1) + " MB/s";
+          return Math.max(1, Math.round(bytesPerSec / 1024)) + " KB/s";
+        }
+
+        function updateQueueProgressUi() {
+          if (expectedFileCount <= 1 && queueItems.length <= 1) return;
+          const count = Math.max(expectedFileCount, queueItems.length);
+          const completedCount = finalizedIndices.size;
+          const totalBytes = totalBatchBytes || queueItems.reduce((a, it) => a + ((it && it.size) || 0), 0);
+          const doneBytes = computeCompletedBytes();
+          const batchPct = totalBytes > 0
+            ? Math.min(100, Math.round((doneBytes / totalBytes) * 100))
+            : Math.min(100, Math.round((completedCount / Math.max(1, count)) * 100));
+
+          $("p2pBatchLabel").textContent = `${completedCount} of ${count} downloaded` + (totalBytes > 0 ? ` · ${fmtBytes(doneBytes)} / ${fmtBytes(totalBytes)}` : "");
+          $("p2pBatchPct").textContent = batchPct + "%";
+          $("p2pBatchFill").style.width = batchPct + "%";
+          if (allDone || completedCount >= count) {
+            $("p2pBatchFill").classList.add("done");
+          } else {
+            $("p2pBatchFill").classList.remove("done");
+          }
+
+          if (activeQueueSubEl && !allDone && !activeFileFinished) {
+            const it = queueItems[activeFileIndex];
+            const total = (it && it.size) || fileMeta.size || receivedBytes;
+            const pct = total > 0 ? Math.min(100, Math.round((receivedBytes / total) * 100)) : 0;
+            activeQueueSubEl.textContent = `Downloading ${pct}%` + (total > 0 ? ` · ${fmtBytes(receivedBytes)} / ${fmtBytes(total)}` : "");
+          }
+        }
+
+        function renderQueueUi() {
+          if (expectedFileCount <= 1 && queueItems.length <= 1) {
+            $("p2pQueueBox").hidden = true;
+            $("p2pBatchBadge").hidden = true;
+            activeQueueSubEl = null;
+            return;
+          }
+          const count = Math.max(expectedFileCount, queueItems.length);
+          $("p2pBatchBadge").hidden = false;
+          $("p2pBatchBadge").textContent = allDone
+            ? `All ${count} videos complete`
+            : `Video ${Math.min(count, activeFileIndex + 1)} of ${count}`;
+          $("p2pQueueBox").hidden = false;
+
+          const listEl = $("p2pQueueList");
+          listEl.innerHTML = "";
+          activeQueueSubEl = null;
+          for (let i = 0; i < count; i++) {
+            const it = queueItems[i] || { index: i, name: `Video ${i + 1}`, size: 0, status: "waiting" };
+            const isDone = finalizedIndices.has(i) || it.status === "done";
+            const isActive = !allDone && !isDone && i === activeFileIndex;
+            const row = document.createElement("div");
+            row.className = "q-row" + (isDone ? " done" : (isActive ? " active" : ""));
+
+            let subText = "Waiting in queue";
+            if (isDone) {
+              subText = `Downloaded${it.size ? " · " + fmtBytes(it.size) : ""}`;
+            } else if (isActive) {
+              const total = it.size || fileMeta.size || receivedBytes;
+              const pct = total > 0 ? Math.min(100, Math.round((receivedBytes / total) * 100)) : 0;
+              subText = `Downloading ${pct}%` + (total > 0 ? ` · ${fmtBytes(receivedBytes)} / ${fmtBytes(total)}` : "");
+            } else if (it.size > 0) {
+              subText = `Waiting · ${fmtBytes(it.size)}`;
+            }
+
+            const info = document.createElement("div");
+            info.className = "q-info";
+            info.innerHTML = `<div class="q-name">${i + 1}. ${escHtml(it.name || `video_${i + 1}.mp4`)}</div><div class="q-sub">${escHtml(subText)}</div>`;
+            if (isActive) {
+              activeQueueSubEl = info.querySelector(".q-sub");
+            }
+            row.appendChild(info);
+
+            if (isDone && it.blobUrl) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "q-save-btn";
+              btn.textContent = "Save";
+              btn.onclick = () => triggerSaveUrl(it.blobUrl, it.name);
+              row.appendChild(btn);
+            }
+            listEl.appendChild(row);
+          }
+          updateQueueProgressUi();
+        }
+
+        function updateSaveAllButton() {
+          const savedList = queueItems.filter(it => it && it.status === "done" && it.blobUrl);
+          const saveBtn = $("p2pSaveBtn");
+          if (!savedList.length) {
+            saveBtn.hidden = true;
+            return;
+          }
+          saveBtn.hidden = false;
+          if (expectedFileCount > 1 && savedList.length > 1) {
+            saveBtn.querySelector("span").textContent = allDone
+              ? `Save All (${savedList.length} Videos)`
+              : `Save ${savedList.length} Downloaded Video${savedList.length > 1 ? "s" : ""}`;
+            saveBtn.onclick = () => {
+              for (const it of savedList) enqueueAutoSave(it.blobUrl, it.name);
+            };
+          } else {
+            const one = savedList[savedList.length - 1];
+            saveBtn.querySelector("span").textContent = "Save Video";
+            saveBtn.onclick = () => triggerSaveUrl(one.blobUrl, one.name);
+          }
+        }
+
+        function showP2pError(msg) {
+          if (allDone) return;
+          clearWatchdog();
+          clearReconnectTimer();
           setStatus("bad", msg || "Couldn't connect. Tap Try Again.");
           $("p2pReconnectBtn").hidden = false;
         }
 
-        function ensureQueueSlot(idx, info) {
-          const safeIdx = Math.max(0, Number(idx) || 0);
-          while (queueItems.length <= safeIdx) {
-            queueItems.push({
-              index: queueItems.length,
-              name: `video_${queueItems.length + 1}.mp4`,
-              size: 0,
-              mime: "video/mp4",
-              status: "queued",
-              received: 0,
-              pct: 0,
-              speedBps: 0,
-              blobUrl: ""
-            });
-          }
-          const item = queueItems[safeIdx];
-          if (info) {
-            if (info.name) item.name = sanitizeName(info.name);
-            if (Number(info.size) > 0) item.size = Number(info.size);
-            if (info.mime) item.mime = info.mime;
-          }
-          return item;
+        function markAllCompleted() {
+          allDone = true;
+          clearWatchdog();
+          clearReconnectTimer();
+          const count = Math.max(expectedFileCount, queueItems.length);
+          $("p2pProgFill").style.width = "100%";
+          $("p2pProgFill").classList.add("done");
+          $("p2pProgPct").textContent = "100%";
+          setStatus("ok", count > 1 ? `All ${count} videos downloaded!` : "Download complete.");
+          renderQueueUi();
+          updateSaveAllButton();
         }
 
-        function syncQueueRowsDom() {
-          const listEl = $("p2pQueueList");
-          if (renderedRows.length !== queueItems.length) {
-            listEl.innerHTML = "";
-            renderedRows = queueItems.map((it, idx) => {
-              const root = document.createElement("div");
-              root.className = "q-item";
-              root.dataset.qIdx = String(idx);
+        function finalizeFile(conn, idxOverride) {
+          const idx = Number.isInteger(idxOverride) ? idxOverride : activeFileIndex;
+          if (finalizedIndices.has(idx)) return;
+          finalizedIndices.add(idx);
+          activeFileFinished = true;
+          clearWatchdog();
 
-              const top = document.createElement("div");
-              top.className = "q-top";
-              const nameEl = document.createElement("div");
-              nameEl.className = "q-name";
-              const badgeEl = document.createElement("span");
-              badgeEl.className = "q-badge";
-              top.appendChild(nameEl);
-              top.appendChild(badgeEl);
+          const blob = new Blob(receivedChunks, { type: fileMeta.mime || "video/mp4" });
+          receivedChunks = [];
+          const finalSize = blob.size || receivedBytes;
+          const blobUrl = URL.createObjectURL(blob);
+          createdBlobUrls.push(blobUrl);
 
-              const track = document.createElement("div");
-              track.className = "q-bar-track";
-              const fillEl = document.createElement("div");
-              fillEl.className = "q-bar-fill";
-              track.appendChild(fillEl);
+          if (!queueItems[idx]) {
+            queueItems[idx] = { index: idx, name: fileMeta.name, size: finalSize, mime: fileMeta.mime };
+          }
+          queueItems[idx].status = "done";
+          queueItems[idx].size = finalSize || queueItems[idx].size || 0;
+          queueItems[idx].receivedBytes = finalSize;
+          queueItems[idx].blobUrl = blobUrl;
 
-              const foot = document.createElement("div");
-              foot.className = "q-foot";
-              const statEl = document.createElement("span");
-              const saveBtn = document.createElement("button");
-              saveBtn.type = "button";
-              saveBtn.className = "q-save-btn";
-              saveBtn.dataset.saveIdx = String(idx);
-              saveBtn.textContent = "Save";
-              saveBtn.hidden = true;
-              foot.appendChild(statEl);
-              foot.appendChild(saveBtn);
+          $("p2pProgWrap").hidden = false;
+          $("p2pProgFill").style.width = "100%";
+          $("p2pProgFill").classList.add("done");
+          $("p2pProgPct").textContent = "100%";
+          $("p2pProgBytes").textContent = fmtBytes(finalSize);
 
-              root.appendChild(top);
-              root.appendChild(track);
-              root.appendChild(foot);
-              listEl.appendChild(root);
+          sendControl(conn, {
+            type: "ack",
+            fileIndex: idx,
+            receivedBytes: finalSize
+          });
 
-              return { root, nameEl, badgeEl, fillEl, statEl, saveBtn };
-            });
+          enqueueAutoSave(blobUrl, fileMeta.name);
+          updateSaveAllButton();
+
+          const totalCount = Math.max(expectedFileCount, queueItems.length);
+          if (totalCount <= 1) {
+            if (/^video\//i.test(blob.type) || /\.(mp4|webm|mov|m4v)$/i.test(fileMeta.name)) {
+              const vid = $("p2pVideo");
+              vid.src = blobUrl;
+              vid.onloadedmetadata = () => { $("p2pPreviewWrap").hidden = false; };
+            }
+            markAllCompleted();
+            return;
           }
 
-          for (let idx = 0; idx < queueItems.length; idx++) {
-            const it = queueItems[idx];
-            const row = renderedRows[idx];
-            if (!row) continue;
-
-            row.root.className = "q-item" + (it.status === "done" ? " done" : (it.status === "downloading" ? " active" : ""));
-            const label = `${idx + 1}. ${it.name}`;
-            if (row.nameEl.textContent !== label) row.nameEl.textContent = label;
-
-            const badge = it.status === "done"
-              ? "Downloaded ✓"
-              : (it.status === "downloading" ? `${it.pct}%` : "Waiting");
-            if (row.badgeEl.textContent !== badge) row.badgeEl.textContent = badge;
-
-            const barPct = (it.status === "done" ? 100 : it.pct) + "%";
-            if (row.fillEl.style.width !== barPct) row.fillEl.style.width = barPct;
-
-            const spd = it.status === "downloading" && it.speedBps > 0
-              ? ` · ${(it.speedBps / 1048576).toFixed(1)} MB/s`
-              : "";
-            const statLeft = it.status === "done"
-              ? `${fmtBytes(it.size || it.received)}`
-              : (it.status === "downloading"
-                  ? `${fmtBytes(it.received)} / ${fmtBytes(it.size || it.received)}${spd}`
-                  : (it.size > 0 ? `${fmtBytes(it.size)} · Queued` : "Queued"));
-            if (row.statEl.textContent !== statLeft) row.statEl.textContent = statLeft;
-
-            const showSave = !(it.status === "done" && it.blobUrl);
-            if (row.saveBtn.hidden !== showSave) row.saveBtn.hidden = showSave;
+          if (finalizedIndices.size >= totalCount) {
+            markAllCompleted();
+          } else {
+            const nextNum = Math.min(totalCount, idx + 2);
+            setStatus("", `Downloaded ${idx + 1} of ${totalCount}. Starting video ${nextNum}…`);
+            renderQueueUi();
           }
         }
 
-        function renderQueueUi(force = false) {
-          const now = Date.now();
-          if (!force && now - lastUiPaint < 90) return;
-          lastUiPaint = now;
+        function applyFileMeta(msg) {
+          clearWatchdog();
+          const idx = Number.isInteger(msg.fileIndex) ? msg.fileIndex : nextUnfinishedIndex();
+          const count = Math.max(expectedFileCount, Number(msg.fileCount) || 1, idx + 1);
+          expectedFileCount = count;
+          activeFileIndex = idx;
+          activeFileFinished = finalizedIndices.has(idx);
+          allDone = false;
 
-          const count = queueItems.length || 1;
-          const doneCount = queueItems.filter(it => it.status === "done").length;
-          const totalBytesAll = queueItems.reduce((acc, it) => acc + (Number(it.size) || Number(it.received) || 0), 0);
-          const gotBytesAll = queueItems.reduce((acc, it) => acc + (it.status === "done" ? (Number(it.size) || Number(it.received) || 0) : (Number(it.received) || 0)), 0);
-          const overallPct = totalBytesAll > 0 ? Math.min(100, Math.round((gotBytesAll / totalBytesAll) * 100)) : 0;
+          fileMeta = {
+            name: sanitizeName(msg.name || `video_${idx + 1}.mp4`),
+            size: Number(msg.size) || 0,
+            mime: msg.mime || "video/mp4",
+            fileIndex: idx,
+            fileCount: count
+          };
 
-          if (count > 1) {
-            $("p2pTitle").textContent = allCompleted
-              ? `All ${count} videos downloaded`
-              : `Downloading ${Math.min(count, doneCount + 1)} of ${count} videos`;
-            $("p2pMeta").textContent = totalBytesAll > 0
-              ? `${count} videos • ${fmtBytes(totalBytesAll)} total`
-              : `${count} videos queued`;
+          if (!queueItems[idx]) {
+            queueItems[idx] = { index: idx, name: fileMeta.name, size: fileMeta.size, mime: fileMeta.mime, status: "downloading", receivedBytes: 0 };
+          } else {
+            queueItems[idx].name = fileMeta.name;
+            if (fileMeta.size > 0) queueItems[idx].size = fileMeta.size;
+            queueItems[idx].status = activeFileFinished ? "done" : "downloading";
+          }
+
+          if (!activeFileFinished) {
+            receivedChunks = [];
+            receivedBytes = 0;
+            fileStartTs = Date.now();
+          }
+
+          $("p2pTitle").textContent = fileMeta.name;
+          if (fileMeta.size > 0) {
+            $("p2pMeta").textContent = fmtBytes(fileMeta.size);
             $("p2pMeta").hidden = false;
           } else {
-            const single = queueItems[0];
-            $("p2pTitle").textContent = (single && single.name) || "Video transfer";
-            if (single && single.size > 0) {
-              $("p2pMeta").textContent = fmtBytes(single.size);
-              $("p2pMeta").hidden = false;
+            $("p2pMeta").hidden = true;
+          }
+          $("p2pProgWrap").hidden = false;
+          $("p2pProgFill").style.width = activeFileFinished ? "100%" : "0%";
+          $("p2pProgFill").classList.toggle("done", activeFileFinished);
+          $("p2pProgPct").textContent = activeFileFinished ? "100%" : "0%";
+          $("p2pProgBytes").textContent = fileMeta.size > 0 ? `0 MB / ${fmtBytes(fileMeta.size)}` : "0 MB";
+          $("p2pReconnectBtn").hidden = true;
+          setStatus("", count > 1 ? `Downloading video ${idx + 1} of ${count}…` : "Downloading…");
+          renderQueueUi();
+        }
+
+        function applyQueueManifest(msg, conn) {
+          clearWatchdog();
+          queueReceived = true;
+          const files = Array.isArray(msg.files) ? msg.files : [];
+          expectedFileCount = Math.max(1, Number(msg.fileCount) || files.length || 1);
+          totalBatchBytes = Number(msg.totalBytes) || 0;
+
+          if (Array.isArray(msg.completedIndices)) {
+            for (const cIdx of msg.completedIndices) {
+              if (Number.isInteger(cIdx)) finalizedIndices.add(cIdx);
             }
           }
 
-          $("p2pOverallWrap").hidden = false;
-          const fill = $("p2pOverallFill");
-          fill.style.width = overallPct + "%";
-          fill.classList.toggle("done", allCompleted);
-          $("p2pOverallPct").textContent = overallPct + "%";
-          $("p2pOverallBytes").textContent = totalBytesAll > 0
-            ? `${fmtBytes(gotBytesAll)} / ${fmtBytes(totalBytesAll)}`
-            : fmtBytes(gotBytesAll);
-
-          $("p2pQueueList").hidden = false;
-          syncQueueRowsDom();
-        }
-
-        $("p2pQueueList").addEventListener("click", e => {
-          const btn = e.target.closest("button[data-save-idx]");
-          if (!btn) return;
-          const idx = Number(btn.dataset.saveIdx);
-          const item = queueItems[idx];
-          if (item && item.blobUrl) triggerAutoSaveUrl(item.blobUrl, item.name);
-        });
-
-        $("p2pSaveAllBtn").onclick = () => {
-          queueItems.forEach(it => {
-            if (it && it.blobUrl) triggerAutoSaveUrl(it.blobUrl, it.name);
-          });
-        };
-
-        function sendCtrl(conn, obj) {
-          try {
-            const txt = JSON.stringify(obj);
-            const dc = conn && conn.dataChannel;
-            if (dc && dc.readyState === "open") dc.send(txt);
-            else if (conn && conn.open) conn.send(txt);
-          } catch {}
-        }
-
-        function finishAllTransfers() {
-          allCompleted = true;
-          clearTimers();
-          releaseWakeLock();
-          const totalCount = queueItems.length || 1;
-          setStatus("ok", totalCount > 1
-            ? `All ${totalCount} videos downloaded automatically!`
-            : "Downloaded automatically to your phone!");
-          $("p2pSaveAllBtn").hidden = totalCount <= 1;
-          $("p2pReconnectBtn").hidden = true;
-          renderQueueUi(true);
-        }
-
-        function finalizeCurrentFile(conn, fileIdx) {
-          const item = ensureQueueSlot(fileIdx);
-          if (item.status === "done" || currentFileClosed) return;
-          currentFileClosed = true;
-
-          const blob = new Blob(currentChunks, { type: item.mime || "video/mp4" });
-          currentChunks = [];
-          const finalSize = blob.size || currentReceived || item.size || 0;
-          item.received = finalSize;
-          if (!item.size) item.size = finalSize;
-          item.pct = 100;
-          item.speedBps = 0;
-          item.status = "done";
-          item.blobUrl = URL.createObjectURL(blob);
-          setTimeout(() => { try { URL.revokeObjectURL(item.blobUrl); } catch {} }, 300000);
-
-          const count = queueItems.length || 1;
-          const doneCount = queueItems.filter(it => it.status === "done").length;
-
-          // Trigger download automatically without waiting for user click
-          triggerAutoSaveUrl(item.blobUrl, item.name).then(() => {
-            sendCtrl(conn, { type: "ack", fileIndex: fileIdx, receivedBytes: finalSize });
-          });
-
-          if (doneCount >= count && count > 0) {
-            finishAllTransfers();
-          } else {
-            setStatus("", `Downloaded ${doneCount} of ${count} — starting next automatically (if asked, tap Allow multiple downloads)…`);
-            renderQueueUi(true);
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const idx = Number.isInteger(f.index) ? f.index : i;
+            const prev = queueItems[idx];
+            const isDone = finalizedIndices.has(idx) || (prev && prev.status === "done");
+            queueItems[idx] = {
+              index: idx,
+              name: sanitizeName(f.name || (prev && prev.name) || `video_${idx + 1}.mp4`),
+              size: Number(f.size) || (prev && prev.size) || 0,
+              mime: f.mime || (prev && prev.mime) || "video/mp4",
+              status: isDone ? "done" : ((prev && prev.status) || "waiting"),
+              receivedBytes: (prev && prev.receivedBytes) || 0,
+              blobUrl: prev && prev.blobUrl ? prev.blobUrl : ""
+            };
           }
+
+          if (Number.isInteger(msg.startIndex) && !finalizedIndices.has(msg.startIndex)) {
+            activeFileIndex = msg.startIndex;
+          }
+
+          sendControl(conn, {
+            type: "hello",
+            multi: true,
+            ackQueue: true,
+            nextIndex: nextUnfinishedIndex(),
+            v: 2
+          });
+
+          if (expectedFileCount > 1 && !allDone) {
+            const nextNum = Math.min(expectedFileCount, nextUnfinishedIndex() + 1);
+            if (!receivedBytes) {
+              const nextIt = queueItems[nextUnfinishedIndex()] || queueItems[0];
+              if (nextIt) $("p2pTitle").textContent = nextIt.name;
+              setStatus("", `Connected. Starting video ${nextNum} of ${expectedFileCount}…`);
+            }
+          }
+          renderQueueUi();
+          updateSaveAllButton();
         }
 
-        function processPayload(data, conn, attemptId) {
-          if (attemptId !== activeAttempt) return;
-          bumpStallWatchdog(attemptId);
-
+        function processIncomingPayload(data, conn) {
+          if (allDone) return;
           if (typeof data === "string") {
             try {
               const msg = JSON.parse(data);
               if (!msg || !msg.type) return;
-
-              if (msg.type === "queue" && Array.isArray(msg.files)) {
-                sendCtrl(conn, { type: "hello", multi: true, ackQueue: true });
-                const startIdx = Number(msg.startIndex) || 0;
-                const anyStarted = queueItems.some(it => it.status === "downloading" || it.status === "done");
-                msg.files.forEach((f, i) => {
-                  const slot = ensureQueueSlot(Number.isInteger(f.index) ? f.index : i, f);
-                  if (slot.status !== "done" && slot.status !== "downloading" && i > startIdx) slot.status = "queued";
-                });
-                if (msg.files.length < queueItems.length) {
-                  queueItems.length = msg.files.length;
+              if (msg.type === "queue") {
+                applyQueueManifest(msg, conn);
+              } else if (msg.type === "meta") {
+                applyFileMeta(msg);
+              } else if (msg.type === "eof") {
+                finalizeFile(conn, Number.isInteger(msg.fileIndex) ? msg.fileIndex : activeFileIndex);
+              } else if (msg.type === "done_all") {
+                if (activeFileFinished || finalizedIndices.size >= expectedFileCount) {
+                  markAllCompleted();
                 }
-                if (!anyStarted) {
-                  setStatus("", msg.files.length > 1
-                    ? `Connected! Downloading all ${msg.files.length} videos automatically…`
-                    : "Connected! Downloading automatically…");
-                }
-                renderQueueUi(true);
-                return;
-              }
-
-              if (msg.type === "meta") {
-                const idx = Number.isInteger(msg.fileIndex) ? msg.fileIndex : currentIndex;
-                const count = Number(msg.fileCount) || 1;
-                if (!currentFileClosed && currentChunks.length > 0 && idx !== currentIndex) {
-                  finalizeCurrentFile(conn, currentIndex);
-                }
-                while (queueItems.length < count) {
-                  ensureQueueSlot(queueItems.length);
-                }
-                currentIndex = idx;
-                currentChunks = [];
-                currentReceived = 0;
-                currentFileClosed = false;
-                currentFileStartedAt = Date.now();
-                const item = ensureQueueSlot(idx, {
-                  name: msg.name,
-                  size: msg.size,
-                  mime: msg.mime
-                });
-                item.status = "downloading";
-                item.received = 0;
-                item.pct = 0;
-                item.speedBps = 0;
-                setStatus("", count > 1
-                  ? `Downloading video ${idx + 1} of ${count}: ${item.name}`
-                  : `Downloading ${item.name}…`);
-                renderQueueUi(true);
-                return;
-              }
-
-              if (msg.type === "eof") {
-                const idx = Number.isInteger(msg.fileIndex) ? msg.fileIndex : currentIndex;
-                finalizeCurrentFile(conn, idx);
-                return;
-              }
-
-              if (msg.type === "done_all") {
-                const unfinished = queueItems.findIndex(it => it.status !== "done");
-                if (unfinished >= 0 && currentChunks.length > 0 && currentIndex === unfinished) {
-                  finalizeCurrentFile(conn, unfinished);
-                }
-                if (queueItems.every(it => it.status === "done")) {
-                  finishAllTransfers();
-                }
-                return;
               }
             } catch {}
             return;
           }
 
-          if (!data || currentFileClosed) return;
+          if (!data || activeFileFinished) return;
           const view = data instanceof ArrayBuffer
             ? new Uint8Array(data)
             : (ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : null);
           if (!view || !view.byteLength) return;
 
-          currentChunks.push(view);
-          currentReceived += view.byteLength;
-          const item = ensureQueueSlot(currentIndex);
-          item.status = "downloading";
-          item.received = currentReceived;
-          const total = item.size || currentReceived;
-          item.pct = total > 0 ? Math.min(100, Math.round((currentReceived / total) * 100)) : 0;
-          const elapsed = Math.max(0.25, (Date.now() - (currentFileStartedAt || Date.now())) / 1000);
-          item.speedBps = Math.round(currentReceived / elapsed);
-          renderQueueUi(false);
+          receivedChunks.push(view);
+          receivedBytes += view.byteLength;
+          if (queueItems[activeFileIndex]) {
+            queueItems[activeFileIndex].receivedBytes = receivedBytes;
+          }
 
-          if (item.size > 0 && currentReceived >= item.size) {
-            finalizeCurrentFile(conn, currentIndex);
+          const total = fileMeta.size || receivedBytes;
+          const pct = total > 0 ? Math.min(100, Math.round((receivedBytes / total) * 100)) : 0;
+          const now = Date.now();
+          if (pct >= 100 || now - lastUiPaint >= 120) {
+            lastUiPaint = now;
+            const elapsedSec = fileStartTs > 0 ? (now - fileStartTs) / 1000 : 0;
+            const speedStr = elapsedSec >= 0.25 ? formatSpeed(receivedBytes / elapsedSec) : "";
+            $("p2pProgWrap").hidden = false;
+            $("p2pProgFill").style.width = pct + "%";
+            $("p2pProgPct").textContent = pct + "%";
+            $("p2pProgBytes").textContent = `${fmtBytes(receivedBytes)} / ${fmtBytes(total)}` + (speedStr ? ` · ${speedStr}` : "");
+            if (expectedFileCount > 1) updateQueueProgressUi();
+          }
+
+          if (fileMeta.size > 0 && receivedBytes >= fileMeta.size) {
+            finalizeFile(conn, activeFileIndex);
           }
         }
 
-        function handleIncoming(data, conn, attemptId) {
-          if (attemptId !== activeAttempt) return;
+        function handleIncomingData(data, conn, attemptId) {
+          if (attemptId !== activeAttempt || allDone) return;
           if (data instanceof Blob) {
-            chunkProcessQueue = chunkProcessQueue
-              .then(() => data.arrayBuffer())
-              .then(buf => processPayload(buf, conn, attemptId))
-              .catch(() => {});
+            pendingBlobs++;
+            blobQueue = blobQueue.then(() => data.arrayBuffer()).then(buf => {
+              pendingBlobs = Math.max(0, pendingBlobs - 1);
+              if (attemptId === activeAttempt && !allDone) processIncomingPayload(buf, conn);
+            }).catch(() => {
+              pendingBlobs = Math.max(0, pendingBlobs - 1);
+            });
+          } else if (pendingBlobs > 0) {
+            blobQueue = blobQueue.then(() => {
+              if (attemptId === activeAttempt && !allDone) processIncomingPayload(data, conn);
+            });
           } else {
-            chunkProcessQueue = chunkProcessQueue
-              .then(() => processPayload(data, conn, attemptId))
-              .catch(() => {});
+            processIncomingPayload(data, conn);
           }
         }
 
-        async function startP2p() {
+        async function startP2p(isAutoResume = false) {
           const attemptId = ++activeAttempt;
-          cleanupPeer();
-          revokeAllBlobs();
-          allCompleted = false;
-          queueItems = [];
-          renderedRows = [];
-          currentIndex = 0;
-          currentChunks = [];
-          currentReceived = 0;
-          currentFileClosed = false;
-          chunkProcessQueue = Promise.resolve();
-
-          $("p2pSaveAllBtn").hidden = true;
+          cleanup();
+          receivedChunks = [];
+          receivedBytes = 0;
+          activeFileFinished = false;
+          blobQueue = Promise.resolve();
+          pendingBlobs = 0;
+          fileStartTs = 0;
+          activeQueueSubEl = null;
           $("p2pReconnectBtn").hidden = true;
-          $("p2pQueueList").hidden = true;
-          $("p2pQueueList").innerHTML = "";
-          $("p2pOverallWrap").hidden = true;
-          $("p2pMeta").hidden = true;
-          $("p2pOverallFill").style.width = "0%";
-          $("p2pOverallFill").classList.remove("done");
-          $("p2pOverallPct").textContent = "0%";
-          $("p2pTitle").textContent = "Connecting to computer…";
-          setStatus("", "Connecting to computer…");
 
-          requestWakeLock();
+          if (!isAutoResume) {
+            queueItems = [];
+            queueReceived = false;
+            totalBatchBytes = 0;
+            expectedFileCount = 1;
+            activeFileIndex = 0;
+            allDone = false;
+            finalizedIndices = new Set();
+            reconnectCount = 0;
+            $("p2pSaveBtn").hidden = true;
+            $("p2pPreviewWrap").hidden = true;
+            $("p2pProgWrap").hidden = true;
+            $("p2pQueueBox").hidden = true;
+            $("p2pBatchBadge").hidden = true;
+            $("p2pMeta").hidden = true;
+            $("p2pProgFill").style.width = "0%";
+            $("p2pProgFill").classList.remove("done");
+            $("p2pProgPct").textContent = "0%";
+            $("p2pTitle").textContent = "Connecting…";
+            setStatus("", "Connecting…");
+          } else {
+            setStatus("", `Reconnecting to continue video ${nextUnfinishedIndex() + 1} of ${expectedFileCount}…`);
+          }
 
           try {
             await ensurePeerJs();
           } catch {
-            if (attemptId === activeAttempt) showError("Phone connection helper unavailable. Tap Try Again.");
+            if (attemptId === activeAttempt) showP2pError("Couldn't connect. Tap Try Again.");
             return;
           }
           if (attemptId !== activeAttempt) return;
 
           connectTimeout = setTimeout(() => {
-            if (attemptId === activeAttempt && !allCompleted && queueItems.length === 0) {
-              showError("Couldn't reach your computer. Keep both devices on the same Wi-Fi/network and Snagly open, then tap Try Again.");
+            if (attemptId === activeAttempt && !allDone && receivedBytes === 0 && finalizedIndices.size === 0) {
+              showP2pError("Couldn't reach your computer. Make sure Snagly is open and tap Try Again.");
             }
           }, 25000);
 
@@ -984,52 +1062,75 @@
             if (attemptId !== activeAttempt) return;
             const conn = peer.connect(targetPeerId, { reliable: true, serialization: "raw" });
             activeConn = conn;
+
             if (conn && conn.peerConnection) {
               conn.peerConnection.addEventListener("iceconnectionstatechange", () => {
-                if (attemptId !== activeAttempt || allCompleted) return;
+                if (attemptId !== activeAttempt || allDone) return;
                 const st = conn.peerConnection && conn.peerConnection.iceConnectionState;
                 if (st === "failed") {
-                  showError("Connection failed. Make sure both phone and computer are on the same Wi-Fi/network.");
+                  showP2pError("Connection failed. Make sure both devices are online and tap Try Again.");
                 }
               });
             }
+
             conn.on("open", () => {
               if (attemptId !== activeAttempt) return;
-              clearTimers();
+              clearWatchdog();
+              reconnectCount = 0;
               if (conn.dataChannel) conn.dataChannel.binaryType = "arraybuffer";
-              bumpStallWatchdog(attemptId);
-              setStatus("", "Connected — waiting for video list…");
-              sendCtrl(conn, { type: "hello", multi: true });
+              sendControl(conn, {
+                type: "hello",
+                multi: true,
+                ackQueue: queueReceived,
+                nextIndex: nextUnfinishedIndex(),
+                v: 2
+              });
+              setStatus("", expectedFileCount > 1
+                ? `Connected. Preparing video ${nextUnfinishedIndex() + 1} of ${expectedFileCount}…`
+                : "Connected. Starting download…");
             });
-            conn.on("data", data => handleIncoming(data, conn, attemptId));
+
+            conn.on("data", data => handleIncomingData(data, conn, attemptId));
+
             conn.on("close", () => {
-              if (attemptId !== activeAttempt || allCompleted) return;
-              if (queueItems.length > 0 && queueItems.every(it => it.status === "done")) {
-                finishAllTransfers();
-              } else {
-                showError("Connection lost before all files finished. Tap Try Again.");
+              if (attemptId !== activeAttempt || allDone) return;
+              if (!activeFileFinished && receivedBytes > 0 && fileMeta.size > 0 && receivedBytes >= fileMeta.size) {
+                finalizeFile(conn, activeFileIndex);
               }
+              if (allDone) return;
+
+              const totalCount = Math.max(expectedFileCount, queueItems.length);
+              if (totalCount > 1 && finalizedIndices.size > 0 && finalizedIndices.size < totalCount && reconnectCount < 8) {
+                reconnectCount++;
+                setStatus("", `Paused after video ${finalizedIndices.size}. Reconnecting for next video…`);
+                reconnectTimer = setTimeout(() => {
+                  if (attemptId === activeAttempt && !allDone) startP2p(true);
+                }, 800);
+                return;
+              }
+              showP2pError("Connection lost. Tap Try Again.");
             });
+
             conn.on("error", () => {
-              if (attemptId === activeAttempt && !allCompleted) {
-                showError("Couldn't finish download. Tap Try Again.");
+              if (attemptId === activeAttempt && !allDone) {
+                showP2pError("Couldn't finish download. Tap Try Again.");
               }
             });
           });
 
           peer.on("error", err => {
-            if (attemptId !== activeAttempt || allCompleted) return;
+            if (attemptId !== activeAttempt || allDone) return;
             const kind = err && err.type ? String(err.type) : "";
             if (kind === "peer-unavailable") {
-              showError("Session not found or closed. Generate a fresh QR code on your computer.");
+              showP2pError("Session not found or closed. Generate a new QR code on your computer.");
             } else {
-              showError("Couldn't connect. Tap Try Again.");
+              showP2pError("Couldn't connect. Tap Try Again.");
             }
           });
         }
 
-        $("p2pReconnectBtn").onclick = startP2p;
-        startP2p();
+        $("p2pReconnectBtn").onclick = () => startP2p(finalizedIndices.size > 0);
+        startP2p(false);
         return;
       }
 
